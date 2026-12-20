@@ -1,3 +1,124 @@
+# v1.8 | 2026-12-15
+MXS Remastered v1.8 OUT NOW - Tricks, goggle tear-offs, replay controls, experimental tab, big FPS fix on forest tracks, and more
+
+## What's new?
+- **Tricks:** Superman, nac-nac and goggle tear-offs, each on a button or key you pick (more below)
+- **Experimental tab:** New graphics and rider features that are still being worked on. Everything in it starts off
+- **Replay controls:** Control bar for replays with a timeline you can scrub, play/pause, slow motion and fast forward, rewind, free cam with keyframes, FOV, and a green screen that leaves only the bikes and riders (in "Replay" tab, keys in "Keybinds" tab)
+- **Relative standings:** Standings can now show the riders around you instead of the top 10 (Off, Default or Relative)
+- **Fantic** and **Stark** added to the standings with their logos, and TM, Beta, Sherco, Triumph and Ducati skins are now recognized by their model names
+- **Wind sound:** Helmet wind that gets louder the faster you go (in "Sounds" tab)
+- **Setups:** New "Edit" button opens a setup file so you can change it by hand
+
+## Tricks (in "Experimental" tab)
+- **Superman:** Hold the button in the air and your rider grabs the seat and stretches out behind the bike
+- **Nac-nac:** Hold the button in the air and your rider swings a leg over the back of the bike. It picks the leg from your whip (right leg when whipping left, left leg when whipping right) and switches legs each time on straight jumps
+- Let go to come back early. Your rider also gets back on the bike by themselves before you land, and a trick won't start without enough air
+- **Goggle tear-off:** Press the button and your rider pulls a tear-off and throws it away. Works in first and third person, on the ground or in the air
+- **Dirt on your goggles:** Dirt builds up on your screen as you ride until you pull a tear-off. You pick how much and how fast
+- Superman and nac-nac are third person only, with the first person mod off
+- Tricks and tear-offs are only visual and only you can see them. They don't change how the bike rides
+
+## Experimental
+- **Realistic dirt**, **Dirt depth** and **Loose dirt on slopes:** Extra detail and depth in the ground
+- **Tread prints in ruts:** Tire tread marks pressed into the ruts
+- **Rider & bike detail**, **Realistic sun lighting**, **Helmet & plastic reflections** and **Sharper bikes at a distance**
+- **Jersey flow:** Your jersey moves in the wind the faster you go
+- **Untucked jersey:** Untucked from the start, or works loose over a time you set. Baggy or fitted
+- **Skin selector:** Pick a bike skin from your skins folder and put it on from the mod menu
+
+## Camera
+- "First Person" tab renamed to "Camera"
+- **Hill tilt:** Third person camera tilts up as you ride up steep hills so you can see up the slope
+- **Keep bike in view** can now move the camera back instead of turning your head (new "Keep it in view by" option)
+- First person view stays on your head through flips (but not whips)
+
+## Bug fixes
+- Fixed big FPS drop on forest tracks like Pine Lake (tree and object shadows are only partly redrawn each frame now)
+- Fixed rear tire marks sometimes running along the side of the bike instead of under the tire
+- Fixed not being able to bind anything to D-pad up on some controllers
+- Fixed bike dirt disappearing
+- Fixed dirt going on bots in third person
+- Fixed hard landings flashing the screen
+- Fixed GoPro helmet cam sitting crooked after switching mounts or pausing
+- Fixed flannel skins with the untucked jersey
+- Fixed GoPro cameras and 3rd person lock not working in practice replays
+- Standings title now says "Standings" in the relative view too
+- Depth of field keeps your rider sharp in third person when focus is on Auto, and the blur looks cleaner
+- Brown dirt shade is darker
+
+# v1.7 | 2026-12-06
+MXS Remastered v1.7 OUT NOW - Standings, speedometer, autumn weather, racing flags, and more
+
+## What's new?
+- **Standings:** TV style top 10 board with 3 skins (Default, Monster SX, Top of the Moto). Shows intervals, best laps, race clock, final lap and finish, green/red flashes when positions change, and a page swipe toggle. Works when joining mid-race and in replays (in "Gameplay" tab)
+- **Holeshot and fastest lap popups:** You can move and resize them
+- **Speedometer:** Speed, gear and shift lights that go green to yellow to red and flash red on the rev limiter. You can drag it, resize it and pin it (needs "Record Demo" on in the game's settings)
+- **Gamer tags:** Names above riders' heads with their race position (size and distance sliders)
+- **Racing flags:** White flag on the last lap, checkered flag at the finish, yellow flag when a rider is down ahead of you. You can move and resize it
+- **Stadium lights:** Light poles on supercross and night tracks actually light up the track, riders and bikes
+- **Hide pit board** and **Hide game speedometer:** Replaces "Hide HUD" so you can hide just the parts you want
+- New look for the lap timer and speedometer, and their text stays sharp when you make them bigger
+- Lap timer shows your race position
+
+## Weather & ground
+- **Autumn weather:** Falling leaves, leaves covering the ground, and leaves/sticks in your roost
+- **Snow remake:** New snow texture, snow depth slider, snow on the land around the track, and the snow amount slider now spreads out patches
+- **Tilled dirt:** Tilled rows on the track that follow its turns (smoothed out in ruts)
+- **Dirt texture:** Default, Hardpack, Mulchy or Rocky (replaces "Better dirt")
+- **Dirt shade:** Default, Brown or Red Clay
+- Dirt color slider: Changes only the dirt, not grass or sand
+
+## Menu
+- New "Gameplay" tab (lap timer, standings, HUD, gamer tags, looking around). "Look" tab merged into it
+- Graphics tab split into sections
+- Menu colors: gradient with a color picker (also recolors the logo)
+- New logo
+
+## First person & replays
+- **Keep bike in view:** Keeps the front of your bike on screen when the camera aims down
+- Replay cameras split into **GoPro cameras** (helmet and chest mounts) and a separate **3rd person lock**
+
+## Bug fixes
+- Fixed shaders not working on AMD cards
+- Fixed black box showing up around a spectated rider
+- Fixed rider and bike dirt randomly disappearing
+- Fixed your first person view sometimes switching to a bot's at the start of a race
+- Fixed standings disappearing after changing track from the game's menu
+- Fixed lap timer on tracks with backwards gates (Arlington etc.)
+- Fixed glitchy ground under supercross stadium haze
+- Fixed invisible trees, smoke flicker and see-through people
+- Ground brightness no longer makes sand white
+
+# v1.6 | 2026-11-24
+MXS Remastered v1.6 OUT NOW - Lap timer, setup tab, rider/bike dirt, and more
+
+## What's new?
+- **Lap timer:** Shows your lap, current time, predicted time, checkpoint and the live gap to your best lap. You can drag it, resize it and pin it (in "Other" tab)
+- **Setups tab:** Load, save, rename and delete your bike setups from the mod menu
+- **Setup sharing:** Copy a setup as a code and send it to anyone (your name, number, gear, and controls are not affected)
+- **Bike dirt:** Mud and dust on your bike (adjustable)
+- **Rider dirt:** Mud and dust on your gear (adjustable)
+- New 250 and 125 2t sounds: Not final, probably going to have an update specifically for sounds
+- Better looking tire and roost dirt
+- Ground brightness slider: Brightens only the ground, mostly the dark berms and jump faces
+- Separate toggles for bike & rider shadows, object shadows and ground shading (helps with performance)
+- Preset codes: "Copy preset" and "Paste preset" buttons now work from any tab
+- Menu remembers the size you set
+- Better performance with detailed shadows in large lobbies
+
+## First person updates
+- Lean limiter slider: Helps with stability by cutting down how much the camera moves when you lean forward/back
+- Arm fade slider: Fades out your arms in first person from the shoulders down which allows for higher FOVs without shoulders getting in the way (works with shaders off too)
+
+## Bug fixes
+- Fixed invisible trees
+- Fixed weird horizon lines
+- Fixed stadium shadows flickering and being patchy
+- Fixed roost and water spray happening while in the air
+- Tire marks now clear when the track reloads
+- Detailed shadows optimization
+
 # v1.5 | 2026-11-15
 MXS Remastered v1.5 OUT NOW
 
