@@ -220,7 +220,7 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | File | Architecture | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `D3203162553FE4DA3F2EFABC04FD3CA3DB08567CA854AE17CEA11674DC0D963C` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `063296F49D6CA545082E127F4D8E2CA70CB3E6ACD3598EA54E38882FC4C22DA4` |
 
 <a id="en-credits"></a>
 ## Credits & License
@@ -377,7 +377,7 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | Archivo | Arquitectura | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `D3203162553FE4DA3F2EFABC04FD3CA3DB08567CA854AE17CEA11674DC0D963C` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `063296F49D6CA545082E127F4D8E2CA70CB3E6ACD3598EA54E38882FC4C22DA4` |
 
 <a id="es-creditos"></a>
 ## Creditos y Licencia

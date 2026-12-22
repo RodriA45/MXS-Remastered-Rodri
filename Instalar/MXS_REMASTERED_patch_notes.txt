@@ -1,3 +1,7 @@
+# v2.0.1 Win32 (Rodri Edition) | 2026-12-22
+- **Whip / scrub steeze tuned to reference footage:** starts right off the lip (`0.12 s` airtime, `14 deg` deadzone), stronger torso counter-rotation (`30 deg` roll, `26 deg` twist, `0.56 * arm` high-side hip shift, `52 deg` head look), and keeps **both boots locked on the pegs**
+- **Leg swag fixed & matched to reference footage:** fixed torso/hip shift direction to move to the high side (`-legSide * 0.62 * arm`), upper knee sharply bent & locked on peg, lower loose leg extended straight down and slightly back
+
 # v2.0 Win32 (Rodri Edition) | 2026-12-22
 MXS-Remastered-Rodri v2.0 Win32 - Independent clean-room feature update, 2017 Snapshot fixes, smooth snow, 13 air tricks, female rider, radar, natural lighting, PS5 pad support, and full audit fixes.
 
