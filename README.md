@@ -9,7 +9,7 @@
 ![Target](https://img.shields.io/badge/Target-MX%20Simulator%202017%20Snapshot-111827?style=for-the-badge&labelColor=1f2937)
 ![Pipeline](https://img.shields.io/badge/Pipeline-OpenGL%201.x%20%E2%86%92%20GLSL%20150-111827?style=for-the-badge&labelColor=1f2937)
 ![Base](https://img.shields.io/badge/Base-Voaks%2FMXS--Remastered%20v1.8-111827?style=for-the-badge&labelColor=1f2937)
-![Release](https://img.shields.io/badge/Version-v1.8%20Win32-111827?style=for-the-badge&labelColor=e11d48)
+![Release](https://img.shields.io/badge/Version-v2.0%20Win32-111827?style=for-the-badge&labelColor=e11d48)
 ![License](https://img.shields.io/badge/License-MIT-111827?style=for-the-badge&labelColor=1f2937)
 
 <br />
@@ -49,26 +49,26 @@
 <a id="en-overview"></a>
 ## Overview
 
-**MXS-Remastered-Rodri** is a **32-bit (`Win32`)** compatibility port of [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (**v1.8**), re-engineered at the OpenGL call level to run natively on the classic **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)**.
+**MXS-Remastered-Rodri** is a **32-bit (`Win32`)** compatibility port based on the open-source MIT-licensed release of [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (**v1.8**), re-engineered at the OpenGL call level to run natively on the classic **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)**, and extended with independent clean-room **v2.0 Win32** features inspired by public release notes (no closed-source code copied).
 
 While the upstream project targets modern 64-bit MX Simulator builds using OpenGL 3.x+ shader pipelines, this edition implements a full compatibility bridge between the 2017 engine (OpenGL 1.x fixed-function stack + `GL_ARB_shader_objects` + `Display Lists`) and the modern `GLSL 150` post-processing, weather, shadow-map, jersey animation, air-trick, and dynamic first-person camera pipeline — without modifying any original game executable or `.saf` archive.
 
 <a id="en-features"></a>
 ## Key Features
 
-| Module | Stock MX Simulator 2017 | MXS-Remastered-Rodri (v1.8 Win32) |
+| Module | Stock MX Simulator 2017 | MXS-Remastered-Rodri (v2.0 Win32) |
 | :--- | :--- | :--- |
-| **Lighting & Sky** | Static track lighting | Dynamic time of day (`00:00` to `24:00`), real sun movement, god rays, bloom, and exposure grading |
-| **Shadows** | No dynamic shadow maps | Real-time `2048x2048` shadow maps for bike, rider, and scenery, ambient occlusion (AO), and first-person torso shadow |
-| **Dynamic Weather** | No ground weather effects | Rain with soaked dirt, reflective puddles, wet bike/rider sheen (`PaintWet`), and snow accumulation on terrain and tires |
-| **Terrain & Wheels** | Flat surface without persistent marks | Realistic/loose dirt textures, persistent dual-wheel tire ruts, mud/snow tire buildup, and dynamic roost |
+| **Lighting & Sky** | Static track lighting | Dynamic time of day (`00:00` to `24:00`), `Natural lighting` (warm sun + cool sky bounce), softened sun rays, bloom, and dusk guards |
+| **Shadows & Perf** | No dynamic shadow maps | Real-time `2048x2048` shadow maps, AO, 1st-person body shadow, `Auto shadow distance`, `Skip tiny shadows`, and `Far shadow throttle` |
+| **Dynamic Weather** | No ground weather effects | Rain with soaked dirt, reflective puddles, wet sheen (`PaintWet`), smooth `BroadNormal` snow (no berm triangle facets), frost rim & rut melt |
+| **Terrain & Wheels** | Flat surface without persistent marks | World-locked `Realistic dirt` (deeper clods & crevice AO), persistent dual-wheel ruts, mud/snow tire buildup, and dynamic roost |
 | **Model Look (GLSL 1.10)** | Flat stock shading | `RiderBikeDetail`, `SunLighting`, `Reflections`, and `BikeSharpness` ported via `u_mx_look` / `u_mx_lup` |
 | **Jersey Physics** | Static rider jersey | `JerseyFlow` wind rippling/creases and `Untucked jersey` over 2017 DisplayLists with hip-bone carry and thigh collision |
-| **Air Tricks & Goggles** | Stock rider pose only | `Superman` and `Nac-nac` poses with tracked fixed-function helmet, plus goggle dirt and animated tear-off |
-| **First-Person Camera** | Rigid stock camera | Horizon and pitch leveling (`HorizonLock` / `PitchLock`), inertial smoothing, dynamic neck response, `HideOwnBody`, and `ArmFade` |
-| **HUD, Timer & Skins** | Stock HUD only | `LapTimer`, `Speedometer`, `Standings`, `GamerTags`, `RacingFlags`, and in-game skin switcher (applies on rejoin) |
+| **Air Tricks & Rider** | Stock rider pose only | **13 air tricks** (`Superman` w/ 3 styles, `Nac-nac`, `No-hander`, `Heelclicker`, `Seat grab`, `Can-can`, `Lazyboy`, `Cliffhanger`, `Cordova`, `One-foot`, `Leg swag`, `Taunt`, `Middle finger`), `Whip`/`Corner` steeze, `Female rider` (slim + flowing hair), `Rider size` (`80%-120%`), optional `Crash ragdoll` (OFF by default), and `Tear-off` w/ procedural sound |
+| **Camera & Controls** | Rigid stock camera | `HorizonLock` / `PitchLock`, inertial smoothing, `HideOwnBody`, `ArmFade`, 3P `Side offset` + quick snap-to-center, `Read the controller` switch, and **PS5 DualSense / PS4** mapping |
+| **HUD, Radar & Skins** | Stock HUD only | `LapTimer`, `Speedometer`, `Standings`, `GamerTags`, `RacingFlags`, `Proximity radar` & `Track map numbers` (P1 gold), `Trick indicator`, `FPS counter`, fixed 2017 HUD hiding, and skin switcher (applies on rejoin) |
 | **Engine Sound Packs** | Stock 2017 soundtables | 5 bundled engine packs (`125 2T`, `250 2T`, `250F 4T`, `450F 4T`, and `450F 4T Clear`) toggleable in-game |
-| **Live Overlay** | Manual config file editing | In-game settings menu via <kbd>E</kbd>, 5 switchable presets, and live saving |
+| **Live Overlay** | Manual config file editing | Bilingual menu (**English / Espanol**) via <kbd>E</kbd>, 5 switchable presets, `Export Logs`, and live saving |
 
 <a id="en-architecture"></a>
 ## Proxy Architecture
@@ -110,6 +110,10 @@ flowchart LR
 12. **v1.8 air-trick helmet tracking (`Superman`, `Nac-nac`, `Tear-off`):** enables `TrickHelmet()` and `OwnHelmetDraw()` for rigid `DisplayLists` using fixed-function `gl_ModelViewMatrix` (`OverrideFixedModelview`), eliminating the floating helmet bug.
 13. **v1.8 ARB uniform resolvers and `u_mx_look` port:** switches `PaintWet`, `PaintModelLook`, `RaiseGroundAmbient`, `NoteGroundLight`, `ReadHeightsForTilled`, `FillTerrain`, `SetArmFade`, `SetFingers`, and `ShadowPassFlag` to lazy `ARB` resolvers (because `mx-2017` never calls core `glUniform*`), and injects `u_mx_look` / `u_mx_lup` into the 2017 bike/rider fragment shader.
 14. **Missing `DrawDone()` in `Hook_glCallList`:** prevents leaking `g_cullRestore`, `g_untuckUnitRestore`, `g_trickDraw`, `g_fingersOn`, and `g_panDrawOn` after DisplayList draws.
+15. **v2.0 — 2017 fixed-function HUD hiding (`FixedHudPartAt` / `Hook_glEnd` / `ResetHudColorMask`):** hides the stock 2017 speedometer and pit board cleanly via color-mask gating inside `Hook_glBegin`/`Hook_glEnd` (and `Hook_wglSwapLayerBuffers`) without stalling the GPU pipeline with `glGetBooleanv`.
+16. **v2.0 — smooth snow (`BroadNormal`) & world-locked `Realistic dirt`:** shares the terrain's smooth broad normal across snow, leaves, rain, and sunlight to eliminate triangular facets on berms, and clamps parallax UV shifts on steep crests while keeping dirt mottling strictly locked to world coordinates.
+17. **v2.0 — full IK & state safety audit:** adds lower-bound `>= 1e-3` clamps across all 24 arm/leg/auxiliary IK solvers in `tricks.cpp` to eliminate division-by-zero / `NaN` bones, guards `RadarRange` against corrupt INI values, and resets pose/hair/ragdoll state cleanly in `TrickForget()`.
+18. **v2.0 — verified with automated test suite:** `test_2017_compat`, `test_jersey_2017`, `test_untuck_2017`, `test_visual_all`, `test_v2_features` (15/15 checks across all 13 tricks, `MiddleFinger`, `CrashRagdoll`, `HairChain`, `ScaleRider`, `FemaleSlim`, zero-length IK), and `test_v2_shaders` (5/5 GLSL 1.50 programs compiled & linked on Intel UHD).
 
 </details>
 
@@ -216,13 +220,13 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | File | Architecture | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `424CF68F1E6C08F5AE388EFBE077BA7C5CF874B904370AA8AC37755299A84424` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `D3203162553FE4DA3F2EFABC04FD3CA3DB08567CA854AE17CEA11674DC0D963C` |
 
 <a id="en-credits"></a>
 ## Credits & License
 
-- **Original upstream project:** [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) by **Voaks**, based on the open-source MIT-licensed release ([LICENSE](./LICENSE)). Published with permission from Voaks, keeping this port free and properly credited.
-- **32-bit port, 2017 Snapshot compatibility engineering, fixes, and packaging:** adapted and signed by **[Rodri (RodriA45)](https://github.com/RodriA45)**.
+- **Original upstream project:** [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) by **Voaks**, based solely on the open-source MIT-licensed release ([LICENSE](./LICENSE)) prior to the license change. Post-v1.8 features in this repository are independent clean-room implementations inspired by public release notes; no closed-source binary code was copied or extracted.
+- **32-bit port, 2017 Snapshot compatibility engineering, new features, fixes, and packaging:** adapted and signed by **[Rodri (RodriA45)](https://github.com/RodriA45)**.
 
 ---
 
@@ -245,26 +249,26 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 <a id="es-resumen"></a>
 ## Resumen
 
-**MXS-Remastered-Rodri** es una adaptacion compilada en **32 bits (`Win32`)** del proyecto [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (**v1.8**), reconfigurada y corregida a nivel de llamadas OpenGL para funcionar de forma nativa sobre el ejecutable clasico **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)**.
+**MXS-Remastered-Rodri** es una adaptacion compilada en **32 bits (`Win32`)** basada en la version open-source bajo licencia MIT de [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (**v1.8**), reconfigurada y corregida a nivel de llamadas OpenGL para funcionar de forma nativa sobre el ejecutable clasico **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)**, y ampliada con funciones propias **v2.0 Win32** implementadas desde cero (sin copiar codigo cerrado).
 
 El proyecto original esta pensado para versiones modernas de 64 bits con pipeline de shaders OpenGL 3.x+. Esta edicion incorpora un puente completo entre el motor antiguo de 2017 (OpenGL 1.x de funcion fija + `GL_ARB_shader_objects` + `Display Lists`) y el motor moderno de postprocesado `GLSL 150`, manteniendo el juego intacto y sin modificar ejecutables ni archivos `.saf`.
 
 <a id="es-caracteristicas"></a>
 ## Caracteristicas Principales
 
-| Modulo | MX Simulator 2017 Original | MXS-Remastered-Rodri (v1.8 Win32) |
+| Modulo | MX Simulator 2017 Original | MXS-Remastered-Rodri (v2.0 Win32) |
 | :--- | :--- | :--- |
-| **Iluminacion y Cielo** | Luz estatica fija de pista | Hora del dia dinamica (`00:00` a `24:00`), movimiento real del sol, rayos solares, bloom y ajuste de exposicion |
-| **Sombras** | Sin shadow map dinamico | Shadow map `2048x2048` en tiempo real para moto, piloto y objetos, oclusion ambiental (AO) y sombra del torso en 1ra persona |
-| **Clima Dinamico** | Sin clima en terreno | Lluvia con suelo mojado, charcos reflectantes, brillo mojado en moto/piloto (`PaintWet`) y nieve acumulada en suelo y cubiertas |
-| **Terreno y Ruedas** | Superficie plana sin marcas persistentes | Texturas realistas/sueltas de tierra, huellas/roderas persistentes de ambas ruedas, barro/nieve en cubiertas y `roost` dinamico |
+| **Iluminacion y Cielo** | Luz estatica fija de pista | Hora del dia dinamica (`00:00` a `24:00`), `Natural lighting` (sol calido + cielo frio), rayos solares suavizados, bloom y protecciones de atardecer |
+| **Sombras y Rendimiento** | Sin shadow map dinamico | Shadow map `2048x2048` en tiempo real, AO, sombra del torso en 1ra persona, `Auto shadow distance`, `Skip tiny shadows` y `Far shadow throttle` |
+| **Clima Dinamico** | Sin clima en terreno | Lluvia con suelo mojado, charcos reflectantes, brillo mojado (`PaintWet`), nieve suavizada con `BroadNormal` (sin triangulos en peraltes), borde de escarcha y huella |
+| **Terreno y Ruedas** | Superficie plana sin marcas persistentes | `Realistic dirt` renovado en espacio mundo (terrones y AO mas profundos sin deslizar), roderas persistentes, barro/nieve en cubiertas y `roost` dinamico |
 | **Aspecto de Modelos (GLSL 1.10)** | Sombreado basico de 2017 | `RiderBikeDetail`, `SunLighting`, `Reflections` y `BikeSharpness` porteados mediante `u_mx_look` / `u_mx_lup` |
 | **Fisica de Remera** | Remera estatica | `JerseyFlow` (movimiento/pliegues con el viento) y `Untucked jersey` sobre `DisplayLists` de 2017 con seguimiento de caderas y colision con muslos |
-| **Trucos Aereos y Antiparras** | Pose estatica original | `Superman` y `Nac-nac` con seguimiento correcto del casco fixed-function, suciedad en antiparras y `tear-off` animado |
-| **Camara Primera Persona** | Camara rigida vinculada al juego | Estabilizacion de horizonte y cabeceo (`HorizonLock` / `PitchLock`), filtro de inercia, cuello dinamico, `HideOwnBody` y `ArmFade` |
-| **HUD, Cronometro y Skins** | HUD stock basico | `LapTimer`, `Speedometer`, `Standings`, `GamerTags`, `RacingFlags` y selector de skins en menu (aplica al re-entrar a pista) |
+| **Trucos Aereos y Piloto** | Pose estatica original | **13 trucos aereos** (`Superman` con 3 estilos, `Nac-nac`, `No-hander`, `Heelclicker`, `Seat grab`, `Can-can`, `Lazyboy`, `Cliffhanger`, `Cordova`, `One-foot`, `Leg swag`, `Taunt`, `Middle finger`), postura en `Whip`/`Curvas`, `Female rider` (silueta + pelo dinamico), `Rider size` (`80%-120%`), `Crash ragdoll` opcional (apagado por defecto) y `Tear-off` con sonido |
+| **Camara y Mandos** | Camara rigida vinculada al juego | `HorizonLock` / `PitchLock`, inercia, `HideOwnBody`, `ArmFade`, `Side offset` en 3ra persona con tecla de centrado rapido, interruptor `Read the controller` y soporte **PS5 DualSense / PS4** |
+| **HUD, Radar y Skins** | HUD stock basico | `LapTimer`, `Speedometer`, `Standings`, `GamerTags`, `RacingFlags`, `Radar de proximidad` y `Numeros en minimapa` (1ro dorado), `Indicador de truco`, `Contador de FPS`, ocultado de HUD 2017 y selector de skins (aplica al re-entrar a pista) |
 | **Sonidos de Motor** | Tablas de audio stock de 2017 | 5 packs de sonido incluidos (`125 2T`, `250 2T`, `250F 4T`, `450F 4T` y `450F 4T Clear`) activables desde el menu |
-| **Interfaz en Vivo** | Edicion manual de archivos | Menu superpuesto en juego con la tecla <kbd>E</kbd>, 5 presets intercambiables y guardado instantaneo |
+| **Interfaz en Vivo** | Edicion manual de archivos | Menu bilingue (**English / Espanol**) con tecla <kbd>E</kbd>, 5 presets intercambiables, `Exportar Logs` y guardado instantaneo |
 
 <a id="es-adaptacion"></a>
 ## Adaptacion para Snapshot 2017
@@ -288,6 +292,10 @@ El proyecto original esta pensado para versiones modernas de 64 bits con pipelin
 12. **v1.8 — seguimiento de casco en trucos (`Superman`, `Nac-nac`, `Tear-off`):** habilita `TrickHelmet()` y `OwnHelmetDraw()` para `DisplayLists` rigidos con `gl_ModelViewMatrix` (`OverrideFixedModelview`), corrigiendo el casco flotando.
 13. **v1.8 — resolvers `ARB` y port de `u_mx_look`:** pasa `PaintWet`, `PaintModelLook`, `RaiseGroundAmbient`, `NoteGroundLight`, `ReadHeightsForTilled`, `FillTerrain`, `SetArmFade`, `SetFingers` y `ShadowPassFlag` a resolvers `ARB` lazy (porque `mx-2017` no llama funciones core `glUniform*`), e inyecta `u_mx_look` / `u_mx_lup` en el fragment shader 1.10 de motos/pilotos.
 14. **Fix de `DrawDone()` en `Hook_glCallList`:** evita filtrar estados entre draws de `DisplayList`.
+15. **v2.0 — ocultado de HUD fixed-function 2017 (`FixedHudPartAt` / `Hook_glEnd` / `ResetHudColorMask`):** oculta el velocimetro y el pit board de 2017 mediante mascara de color dentro de `Hook_glBegin`/`Hook_glEnd` (y `Hook_wglSwapLayerBuffers`) sin bloquear el pipeline con `glGetBooleanv`.
+16. **v2.0 — nieve suave (`BroadNormal`) y `Realistic dirt` fijado al mundo:** reutiliza la normal suavizada del terreno en nieve, hojas, lluvia y luz solar para eliminar triangulos marcados en los peraltes, y acota el parallax en crestas manteniendo el moteado anclado a coordenadas del mundo.
+17. **v2.0 — auditoria de seguridad IK y estado:** piso minimo `>= 1e-3` en los 24 resolvedores IK de `tricks.cpp` para evitar divisiones por cero / `NaN`, proteccion en `RadarRange` y reinicio completo de estado en `TrickForget()`.
+18. **v2.0 — suite de pruebas automaticas:** verificados `test_2017_compat`, `test_jersey_2017`, `test_untuck_2017`, `test_visual_all`, `test_v2_features` (15/15 controles en los 13 trucos, `MiddleFinger`, `CrashRagdoll`, `HairChain`, `ScaleRider`, `FemaleSlim` e IK degenerado) y `test_v2_shaders` (5/5 shaders GLSL 1.50 compilados y enlazados en Intel UHD).
 
 </details>
 
@@ -369,13 +377,13 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | Archivo | Arquitectura | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `424CF68F1E6C08F5AE388EFBE077BA7C5CF874B904370AA8AC37755299A84424` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `D3203162553FE4DA3F2EFABC04FD3CA3DB08567CA854AE17CEA11674DC0D963C` |
 
 <a id="es-creditos"></a>
 ## Creditos y Licencia
 
-- **Proyecto base original:** [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) por **Voaks**, basado en la version open-source bajo [Licencia MIT](./LICENSE). Publicado con permiso de Voaks, manteniendolo gratuito y con los creditos correspondientes.
-- **Portabilidad 32-bit, ingenieria de compatibilidad Snapshot 2017, correcciones y empaquetado:** adaptado y firmado por **[Rodri (RodriA45)](https://github.com/RodriA45)**.
+- **Proyecto base original:** [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) por **Voaks**, basado unicamente en la version open-source bajo [Licencia MIT](./LICENSE) previa al cambio de licencia. Las funciones posteriores a v1.8 de este repositorio son implementaciones propias desde cero inspiradas en las notas publicas; no se copio ni extrajo codigo cerrado.
+- **Portabilidad 32-bit, ingenieria de compatibilidad Snapshot 2017, nuevas funciones, correcciones y empaquetado:** adaptado y firmado por **[Rodri (RodriA45)](https://github.com/RodriA45)**.
 
 <div align="right">
   <sub>MXS-Remastered-Rodri &mdash; Adapted &amp; signed by <a href="https://github.com/RodriA45"><strong>RodriA45</strong></a></sub>

@@ -1,3 +1,34 @@
+# v2.0 Win32 (Rodri Edition) | 2026-12-22
+MXS-Remastered-Rodri v2.0 Win32 - Independent clean-room feature update, 2017 Snapshot fixes, smooth snow, 13 air tricks, female rider, radar, natural lighting, PS5 pad support, and full audit fixes.
+
+## Freestyle Tricks & Rider (Experimental tab)
+- **13 air tricks:** Superman (3 random styles), Nac-nac, No-hander, Heelclicker, Seat grab, Can-can, Lazyboy, Cliffhanger, Cordova, One-foot (auto-switches side with whip), Leg swag (auto-switches side with whip), Taunt (finger gun with recoil, mirrors with whip), and Middle finger (1st & 3rd person, right-stick aimed)
+- **Whip & ground feel:** Whip look-back, Whip hip style, Dynamic cornering (+ Corner intensity & Inside leg out), Landing compression, and Accel/brake shift with dt-independent exponential smoothing and jump/rollover deadzones
+- **Female rider:** Slimmer upper-torso silhouette with dynamic 9-point flowing hair ribbon (TUCKED, PONYTAIL, LONG, BRAID; 6 colors; adjustable length)
+- **Rider size:** 80%-120% skeleton scaling in 3rd person & replays
+- **Crash ragdoll:** Optional tumbling ragdoll on hard crashes (OFF by default; smooth return to normal remount)
+- **Tear-off sound:** Procedural laminate peel burst with volume slider
+
+## Graphics, Lighting & Snow
+- **Natural lighting:** ON by default, separates warm direct sunlight from cool sky hemisphere fill in shadow areas
+- **Smooth snow:** BroadNormal shared across snow, leaves, rain, and sunlight to eliminate low-poly terrain triangle facets, plus frost rim and rut melt realism
+- **Realistic dirt overhaul:** Deeper world-space clods, stronger crevice AO, macro mottling locked to world coordinates (no sliding), and clamped crest parallax
+- **Sun rays & dusk sky:** Softened radial/edge falloff in sun rays and pow/dusk smoothing guards
+
+## Camera, HUD, Controller & Performance
+- **Side offset:** -1.00 m to +1.00 m lateral 3rd-person camera shift with quick snap-to-center key
+- **Proximity radar:** Circular nearby-riders radar with rotating sweep, range slider (20-60 m), and race position numbers (1st in gold; requires Record Demo)
+- **Track map numbers:** Race position numbers over the game's top-right 2D track map area (1st in gold; requires Record Demo)
+- **HUD & QOL:** Trick indicator badge, FPS counter, Menu language (ENGLISH / ESPANOL), Read the controller switch, and 2017 fixed-function HUD hiding fix (speedometer & pit board)
+- **PS5 DualSense / PS4 support:** Sony VID/PID detection, POV continuous mode, stick deadzone, and right-stick aiming
+- **Performance:** Far shadow throttle (ON by default), Skip tiny shadows, Auto shadow distance, and removal of glGetBooleanv color-mask stall in Hook_glBegin
+
+## Audit & Safety Fixes
+- Lower-bound IK safety clamps across all 24 arm/leg/auxiliary solvers (prevents division-by-zero / NaN bone matrices)
+- Added ResetHudColorMask() to Hook_wglSwapLayerBuffers
+- Safe RadarRange lower-bound guard in ProximityRadarFrame
+- Reset smoothed whip/corner/weight/hair/ragdoll state in TrickForget()
+
 # v1.8 | 2026-12-15
 MXS Remastered v1.8 OUT NOW - Tricks, goggle tear-offs, replay controls, experimental tab, big FPS fix on forest tracks, and more
 

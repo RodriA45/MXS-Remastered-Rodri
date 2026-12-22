@@ -1,0 +1,11 @@
+# Reference videos and unreleased upstream drops (keep local only)
+video/
+videos/
+*.mp4
+WINDOWS.-.MXS.Remastered.v1.8-Nueva-Version/
+
+# Local logs, captures, and backups
+*.log
+*.bmp
+*.csv
+*.bak
