@@ -64,7 +64,7 @@ While the upstream project targets modern 64-bit MX Simulator builds using OpenG
 | **Terrain & Wheels** | Flat surface without persistent marks | World-locked `Realistic dirt` (deeper clods & crevice AO), persistent dual-wheel ruts, mud/snow tire buildup, and dynamic roost |
 | **Model Look (GLSL 1.10)** | Flat stock shading | `RiderBikeDetail`, `SunLighting`, `Reflections`, and `BikeSharpness` ported via `u_mx_look` / `u_mx_lup` |
 | **Jersey Physics** | Static rider jersey | `JerseyFlow` wind rippling/creases and `Untucked jersey` over 2017 DisplayLists with hip-bone carry and thigh collision |
-| **Air Tricks & Rider** | Stock rider pose only | **13 air tricks** (`Superman` w/ 3 styles, `Nac-nac`, `No-hander`, `Heelclicker`, `Seat grab`, `Can-can`, `Lazyboy`, `Cliffhanger`, `Cordova`, `One-foot`, `Leg swag`, `Taunt`, `Middle finger`), `Whip`/`Corner` steeze, `Female rider` (slim + flowing hair), `Rider size` (`80%-120%`), optional `Crash ragdoll` (OFF by default), and `Tear-off` w/ procedural sound |
+| **Air Tricks & Rider** | Stock rider pose only | **14 air tricks** (`Superman` w/ 3 styles, `Nac-nac`, `No-hander`, `Heelclicker`, `Seat grab`, `Can-can`, `Lazyboy`, `Cliffhanger`, `Cordova`, `One-foot`, `Leg swag`, `Taunt`, `Fender grab`, `Middle finger`), `Whip`/`Corner` steeze, `Female rider` (slim + flowing hair), `Rider size` (`80%-120%`), optional `Crash ragdoll` (OFF by default), and `Tear-off` w/ procedural sound |
 | **Camera & Controls** | Rigid stock camera | `HorizonLock` / `PitchLock`, inertial smoothing, `HideOwnBody`, `ArmFade`, 3P `Side offset` + quick snap-to-center, `Read the controller` switch, and **PS5 DualSense / PS4** mapping |
 | **HUD, Radar & Skins** | Stock HUD only | `LapTimer`, `Speedometer`, `Standings`, `GamerTags`, `RacingFlags`, `Proximity radar` & `Track map numbers` (P1 gold), `Trick indicator`, `FPS counter`, fixed 2017 HUD hiding, and skin switcher (applies on rejoin) |
 | **Engine Sound Packs** | Stock 2017 soundtables | 5 bundled engine packs (`125 2T`, `250 2T`, `250F 4T`, `450F 4T`, and `450F 4T Clear`) toggleable in-game |
@@ -220,7 +220,7 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | File | Architecture | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `043EEDE9BC0C5706A2ABA16A95076EC5DF156C6F24A965751288F56EB65BDBF3` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `E5BC59CC26FA2519C4F2A6591446F3A609B9673D50CA9C01BC1514E20A44DED1` |
 
 <a id="en-credits"></a>
 ## Credits & License
@@ -264,7 +264,7 @@ El proyecto original esta pensado para versiones modernas de 64 bits con pipelin
 | **Terreno y Ruedas** | Superficie plana sin marcas persistentes | `Realistic dirt` renovado en espacio mundo (terrones y AO mas profundos sin deslizar), roderas persistentes, barro/nieve en cubiertas y `roost` dinamico |
 | **Aspecto de Modelos (GLSL 1.10)** | Sombreado basico de 2017 | `RiderBikeDetail`, `SunLighting`, `Reflections` y `BikeSharpness` porteados mediante `u_mx_look` / `u_mx_lup` |
 | **Fisica de Remera** | Remera estatica | `JerseyFlow` (movimiento/pliegues con el viento) y `Untucked jersey` sobre `DisplayLists` de 2017 con seguimiento de caderas y colision con muslos |
-| **Trucos Aereos y Piloto** | Pose estatica original | **13 trucos aereos** (`Superman` con 3 estilos, `Nac-nac`, `No-hander`, `Heelclicker`, `Seat grab`, `Can-can`, `Lazyboy`, `Cliffhanger`, `Cordova`, `One-foot`, `Leg swag`, `Taunt`, `Middle finger`), postura en `Whip`/`Curvas`, `Female rider` (silueta + pelo dinamico), `Rider size` (`80%-120%`), `Crash ragdoll` opcional (apagado por defecto) y `Tear-off` con sonido |
+| **Trucos Aereos y Piloto** | Pose estatica original | **14 trucos aereos** (`Superman` con 3 estilos, `Nac-nac`, `No-hander`, `Heelclicker`, `Seat grab`, `Can-can`, `Lazyboy`, `Cliffhanger`, `Cordova`, `One-foot`, `Leg swag`, `Taunt`, `Fender grab`, `Middle finger`), postura en `Whip`/`Curvas`, `Female rider` (silueta + pelo dinamico), `Rider size` (`80%-120%`), `Crash ragdoll` opcional (apagado por defecto) y `Tear-off` con sonido |
 | **Camara y Mandos** | Camara rigida vinculada al juego | `HorizonLock` / `PitchLock`, inercia, `HideOwnBody`, `ArmFade`, `Side offset` en 3ra persona con tecla de centrado rapido, interruptor `Read the controller` y soporte **PS5 DualSense / PS4** |
 | **HUD, Radar y Skins** | HUD stock basico | `LapTimer`, `Speedometer`, `Standings`, `GamerTags`, `RacingFlags`, `Radar de proximidad` y `Numeros en minimapa` (1ro dorado), `Indicador de truco`, `Contador de FPS`, ocultado de HUD 2017 y selector de skins (aplica al re-entrar a pista) |
 | **Sonidos de Motor** | Tablas de audio stock de 2017 | 5 packs de sonido incluidos (`125 2T`, `250 2T`, `250F 4T`, `450F 4T` y `450F 4T Clear`) activables desde el menu |
@@ -377,7 +377,7 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | Archivo | Arquitectura | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `043EEDE9BC0C5706A2ABA16A95076EC5DF156C6F24A965751288F56EB65BDBF3` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `E5BC59CC26FA2519C4F2A6591446F3A609B9673D50CA9C01BC1514E20A44DED1` |
 
 <a id="es-creditos"></a>
 ## Creditos y Licencia

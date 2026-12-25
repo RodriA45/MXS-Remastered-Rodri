@@ -1,3 +1,7 @@
+# v2.0.3 Win32 (Rodri Edition) | 2026-12-25
+- **New trick — Fender grab (14th air trick):** mirrors with whip direction; one hand reaches back onto the rear fender while the other holds the throttle and that boot trails behind the peg
+- **Tear-off animation layering fix:** `TearOff` now copies untouched bones from the input frame, layers cleanly ON TOP of `WhipLook`, `CornerPosture`, `GroundFeel`, `ScaleRider`, and `FemaleSlim` (using a separate copy of the posed bones and moved helmet pose), composes rigid `HeadMove` transforms, runs `StepHair` AFTER `TearOff` so flowing hair tracks the tear-off head nod, and preserves `WhipLook`/`CornerPosture` head rotation during `MiddleFinger`
+
 # v2.0.2 Win32 (Rodri Edition) | 2026-12-23
 - **3D volumetric hair (Female rider):** 3 crossed ribbons sharing the 9-point physics chain (full 3D silhouette from every angle), fuller ponytail taper, stronger lateral sway in turns/whips, root AO shadow, and softer strand sheen
 - **Berm cornering posture polish:** stronger upright counter-balance (`26 deg` roll, `12 deg` twist, `0.34 * arm` hip shift), high open outside elbow, tucked inside elbow, and level head looking further into the turn exit
