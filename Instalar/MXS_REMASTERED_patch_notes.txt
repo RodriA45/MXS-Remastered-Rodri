@@ -1,3 +1,57 @@
+# v2.4 Win32 (Rodri Edition) | 2026-12-26
+MXS-Remastered-Rodri v2.4 Win32 - Full Voaks testing port (3D Garage, Modern Menu, DYNO, Trick Editor, 3D Loading Screen) + Custom Music Folder, Best Lap Ghost, Animated Trick Previews, Experimental Physics, Autumn Fix & ES/EN Menu
+
+## What's new in v2.4 Win32?
+- **3D Garage & Modern Menu (2017 Snapshot fixes):** Full 2017 DisplayList 3rd-person capture for bikes, wheels, helmets and gear (including encrypted `.png.scram` skins), aligned fork lowers & front brake disc guard, and automatic filtering of `(2018)` bikes unavailable on `mx-2017-01-08-1331.exe`
+- **Custom Menu Music Player (`MXS_REMASTERED_music\`):** Drop your own `.mp3`, `.wav`, `.m4a`, `.aac`, `.wma` or `.flac` tracks into `MXS_REMASTERED_music\` — shuffled automatically via Windows Media Foundation, with a sleek top-right bar (`Prev / Mute / Vol - / Vol + / Next` + track title)
+- **Best Lap Ghost (`GAMEPLAY > RACE`):** Automatically records clean laps at 30 Hz per track (`MXS_REMASTERED_ghosts\`) and replays your personal-best lap as a translucent cyan 3D ghost bike + rider with optional glowing racing line
+- **Animated Trick Hover Previews (`E > EXPERIMENTAL`):** Hovering any trick (`Superman`, `Nac-nac`, `Heel clicker`, `Seat grab`, `Taunt`, `Leg swag`, `One foot down`, `Rider steeze`) shows a live animated vector dirt-bike + rider silhouette inside the responsive help card (adapts automatically to small/windowed screens)
+- **New Experimental Features (`E > EXPERIMENTAL` & `SOUNDS`):**
+  - `Air only` sub-toggle under `Rider steeze` (steeze active only in jumps/whips/scrubs)
+  - `Pants wind flow` sub-toggle under `Jersey flow` (high-speed pants flutter)
+  - `Fender flex & slap` slider (front/rear fender bounce on hard landings, whoops and sharp bar snaps)
+  - `Chain slap` audio slider in `SOUNDS` (3-tap metallic chain slap on rough landings/whoops)
+  - `Bike damage` & **Breakable helmet visor** ported to 2017 rigid DisplayList shaders
+  - `Stand up & grab bike` sub-toggle under `Ragdoll in crashes` (all crash ragdoll options stay OFF by default)
+- **Rodri Edition QoL Extras:**
+  - Bilingual menu (`ENGLISH` / `ESPANOL`) in `OTHER > Menu language`
+  - One-click **Quick Graphics Presets** (`LOW / MEDIUM / HIGH / ULTRA`) at the top of `GRAPHICS`
+  - Compact live **FPS counter** pill in `GAMEPLAY > HUD`
+  - **Autumn leaves berm fix:** smooth slope fade eliminates stretched planar leaves on steep berm faces
+
+# v2.3 Win32 (Voaks testing port - Rodri Edition) | 2026-12-26
+- **Direct port of official `Voaks/MXS-Remastered` (`testing` branch, commit `74c6781`) to Win32 (32-bit) + MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)** with full credit and permission from Voaks
+- **Real Physics Crash Ragdoll + custom `Stand up & grab bike` toggle:** full multi-body physics ragdoll (`Ragdoll in crashes`, `Camera follows your rider`, `Every rider`) — **OFF by default** so MX Simulator's normal crashes stay active unless enabled, plus a new `Stand up & grab bike` sub-toggle so you can keep fall-only ragdoll without standing up & running back to the bike
+- **Real 3D Garage, Modern Menu, Dyno, Wardrobe, Track Selector & 3D Track Loading Screen:** full official Voaks UI & 3D Garage ported with 2017 fixed-function (`glBegin`/`glDrawArrays`/`glDrawElements`) menu quad capture
+- **Real Interactive 3D Trick Editor & Custom Trick Creator (`EDIT TRICKS` / `MY TRICKS`):** drag joints in 3D, build multi-pose custom tricks, and tune `RIDER POSITION` live with 3D rider preview
+- **Real Hair (`hair.cpp`), Breaking Plastics Bike Damage, Clutch/Brake Levers, Shifting Foot & Sound, Walk-back, Stop Pose, Wheel Blur for Replays, Natural Lighting & RTX Reflections:** full official `testing` feature set
+- **Full 2017 Snapshot compatibility verified (4/4 suites, 0 failures):** OpenGL 1.x fixed-function matrix stack, `GL_ARB_shader_objects`, GLSL 1.10 rider/bike shaders (16/16 uniforms), DisplayList untucked jersey + bounds + wheel tracking, `GL_ALWAYS` HUD separation, Snow/Rain weather, Tire Marks, 3P->1P upper-fork anchor reset, and outdoor skyring stadium guard
+
+# v2.2.1 Win32 (Rodri Edition) | 2026-12-26
+- **Real 3D loading screen:** real 96x96 smoothed OpenGL/GLSL heightmap mesh decoded from each track's `terrain.hf` + `terrain.png`, alpha-aware `map.png` blending (never blackens terrain outside transparent minimap ribbons), wrapped warm sunlight + soft vignette fade, real `MXS Remastered` top-left logo, and instant track lookup from MX Simulator's `config` (`track=...`) so the right track loads from `t = 0 s`
+- **Opaque loading screen & full duration:** solid `alpha = 1.0` backdrop (zero bleed-through of native loading text), stays visible for the entire load until the 3D scene appears (smooth 0.35 s fade-out), tracks real `lastlog.txt` phases/progress (never displays `"shadows"`), and shows your real `MenuKey` (`E`) in the preview exit hint
+- **Real `TRACKS` preview texture:** crisp `GL_LINEAR` OpenGL texture compositing the track's real `map.png` over its shaded `terrain.png` relief plus its real `desc` title
+- **Fixed `Rider pose = BIKE STAND` floating helmet:** now populates `k.head.middle/from/to` from `GuessHead` so the helmet hides cleanly below ground with the rider body
+- **Cleanup of low-quality 2D placeholders:** removed the flat 2D Garage boxes and 2D stick-figure preview card (the 17th `Custom trick` and its 10 live sliders remain intact)
+- **Tightened `Ragdoll on every rider` trigger:** requires `|lean| > 74 deg` AND `up.y < 0.28` so riders are never falsely flipped in whips or berms (all crash ragdoll options remain **OFF by default**)
+
+# v2.2 Win32 (Rodri Edition) | 2026-12-26
+- **TRACKS tab:** scans loose track folders and `.saf` packs (`terrain.hf`/`terrain.png`), shows an `INSTALLED` badge, and renders a stylized top-down relief preview card for the selected track
+- **Custom Trick Editor (17th air trick):** 10 live pose sliders (`body pitch/roll/yaw`, `hip fwd/up`, `arm lift/out`, `leg kick/out`, `knee bend`), clipboard `MXSR-TRK1:` import via `PASTE PRESET`, `CUSTOM TRICK` indicator badge, and a live animated side-view stick-figure preview inside `EXPERIMENTAL`
+- **Ragdoll on every rider (OFF by default):** optional 40-slot nearby rider crash ragdoll pool gated by both `Crash ragdoll` and `Ragdoll on every rider` (uses the same optional `Stand up & grab bike` setting; keeps MX Simulator's normal crash animation whenever disabled)
+- **3D loading screen:** dark-navy gradient overlay with track name, glowing progress bar, and shaded 16x16 isometric miniature terrain island on track load (plus manual `Loading screen preview` toggle; `F6`/`Esc` exits preview)
+- **3D Garage backdrop (OFF by default):** workshop showcase floor, racing mat stripes, tool-cabinet wall, tire rack silhouettes, and neon `MXS REMASTERED GARAGE` sign drawn safely behind the `F6` settings menu (leaves native 2017 menus untouched)
+
+# v2.1 Win32 (Rodri Edition) | 2026-12-25
+- **Rider Position Editor (`RIDER POSITION`):** 5 presets + 18 live sliders covering `CORNERS` (hip fwd/out/height, lean away/fwd, head into turn, outside/inside elbow), `WHIPS` (stay upright, lean fwd, look landing, head pitch, high elbow), and automatic `SCRUBS` takeover when laid nearly flat (hip fwd/side/height, stay upright, lean fwd), plus clipboard `MXSR-RP1:` paste support via `PASTE PRESET`
+- **How much steeze:** global `0-100%` slider scaling whips, scrubs, and dynamic cornering together
+- **2 new combo tricks (16 air tricks total):** `Seat grab leg-out` (rear fender grab + front-extended leg) and `Taunt leg-out` (finger-gun taunt + hand on seat + leg out), both mirroring cleanly with whip direction
+- **Stopped leg down:** gate/stopped idle pose (`< 1.2 m/s`) lowers the left boot to the ground while keeping the right boot on the peg
+- **Rider pose (photo mode):** `OFF` / `STANDING` (relaxed standing pose beside the bike) / `BIKE STAND` (bike-only render mode)
+- **Clutch & brake animations:** left glove fingers squeeze smoothly on clutch pull (`Shift` / `C` / `LB`) with brake grip tension (`S` / `Down` / `LT`) via the existing glove shader
+- **Bike damage (visual):** `OFF` / `TILL BACK ON` / `ON` crash scuff accumulation on the bike plastics/body, resetting automatically on respawn/rejoin in `TILL BACK ON`
+- **Crash ragdoll sub-options (all OFF by default):** `Stand up & grab bike` (optional `1.8-4.2 s` push-up -> jog-back -> grab-bars sequence before normal remount; turn OFF to skip straight back onto the bike) and `Camera follows rider` (smooth 3P lateral framing shift during crashes)
+
 # v2.0.4 Win32 (Rodri Edition) | 2026-12-25
 - **Animation yaw direction fixes (`WhipLook` & `CornerPosture`):** fixed inverted yaw sign so torso and head counter-rotate toward the landing during whips (`+26 deg` torso, `+42 deg` head) and into the turn exit during berms (`+12 deg` torso, `+18 deg` head), matching `FindSeat`/`StepWhip`/`LegSwag`/`NacNac` conventions; inside corner leg tucked lower and closer to the fork
 - **Fender grab & Leg swag reference polish:** `FenderGrab` crouched slightly forward (`-8 deg` pitch instead of `+12 deg` back), grab hand lowered flush onto the rear fender edge with high bent elbow, grab-side boot tucked near the frame; `LegSwag` loose leg hangs slightly straighter down (`0.95` ext)
