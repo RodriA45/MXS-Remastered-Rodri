@@ -1,3 +1,8 @@
+# v2.0.4 Win32 (Rodri Edition) | 2026-12-25
+- **Animation yaw direction fixes (`WhipLook` & `CornerPosture`):** fixed inverted yaw sign so torso and head counter-rotate toward the landing during whips (`+26 deg` torso, `+42 deg` head) and into the turn exit during berms (`+12 deg` torso, `+18 deg` head), matching `FindSeat`/`StepWhip`/`LegSwag`/`NacNac` conventions; inside corner leg tucked lower and closer to the fork
+- **Fender grab & Leg swag reference polish:** `FenderGrab` crouched slightly forward (`-8 deg` pitch instead of `+12 deg` back), grab hand lowered flush onto the rear fender edge with high bent elbow, grab-side boot tucked near the frame; `LegSwag` loose leg hangs slightly straighter down (`0.95` ext)
+- **Exhaustive verification suite:** 33/33 checks across all 14 air tricks (orthonormality, determinant, limb lengths, mirror symmetry, neutral return), automatic poses, 1P/3P `TearOff` layering over 5 pose modes, film physics, ragdoll, hair, and state machines
+
 # v2.0.3 Win32 (Rodri Edition) | 2026-12-25
 - **New trick — Fender grab (14th air trick):** mirrors with whip direction; one hand reaches back onto the rear fender while the other holds the throttle and that boot trails behind the peg
 - **Tear-off animation layering fix:** `TearOff` now copies untouched bones from the input frame, layers cleanly ON TOP of `WhipLook`, `CornerPosture`, `GroundFeel`, `ScaleRider`, and `FemaleSlim` (using a separate copy of the posed bones and moved helmet pose), composes rigid `HeadMove` transforms, runs `StepHair` AFTER `TearOff` so flowing hair tracks the tear-off head nod, and preserves `WhipLook`/`CornerPosture` head rotation during `MiddleFinger`
