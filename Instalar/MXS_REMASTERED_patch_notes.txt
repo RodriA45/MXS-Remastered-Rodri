@@ -1,3 +1,10 @@
+# v2.6.1 Win32 (Kiss of Death + RTX Beta + Skate 3 X-Ray + Track Browser) | 2026-12-27
+- **New FMX Trick — `Kiss of Death / Vertical Stand-Up` (`E > EXPERIMENTAL`, OFF by default):**
+  - **2 selectable styles (`ALTERNATE`, `STAND-UP`, `KISS OF DEATH`):**
+    - **`STAND-UP`:** exact motocross skyshot stand-up — boots planted straight and tall on the pegs, upright torso over the bars, wide high elbows, and helmet tucked toward the front fender
+    - **`KISS OF DEATH`:** full FMX vertical handstand above the handlebars with both legs extended high into the sky and helmet kissing the front fender
+  - Includes dedicated controller button & keyboard keybind plus a **live animated hover preview** in `E > EXPERIMENTAL`
+
 # v2.6 Win32 (RTX Beta + Skate 3 X-Ray + Track Browser) | 2026-12-27
 - **RTX Ray Tracing Unlocked (`GRAPHICS > RTX`, Beta — OFF by default) + 2017 Heightmap Bridge:**
   - Unlocks Voaks's GPU ray-traced lighting engine (`RTX`, `LOW / MEDIUM / HIGH / ULTRA` quality, `Bounce light` GI, `Reflections`, and `Realistic dirt`) directly in the `GRAPHICS` menu
