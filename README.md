@@ -9,7 +9,7 @@
 ![Target](https://img.shields.io/badge/Target-MX%20Simulator%202017%20Snapshot-111827?style=for-the-badge&labelColor=1f2937)
 ![Pipeline](https://img.shields.io/badge/Pipeline-OpenGL%201.x%20%E2%86%92%20GLSL%20150-111827?style=for-the-badge&labelColor=1f2937)
 ![Base](https://img.shields.io/badge/Base-Voaks%2FMXS--Remastered%20testing-111827?style=for-the-badge&labelColor=1f2937)
-![Release](https://img.shields.io/badge/Version-v2.4%20Win32-111827?style=for-the-badge&labelColor=e11d48)
+![Release](https://img.shields.io/badge/Version-v2.4.1%20Win32-111827?style=for-the-badge&labelColor=e11d48)
 ![License](https://img.shields.io/badge/Free%20Port-Credited%20%26%20Authorized-111827?style=for-the-badge&labelColor=1f2937)
 
 <br />
@@ -197,8 +197,8 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | File | Architecture | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `BDD514DFFE27329B67A722B8FA2597F29B158D52D03A66B1FED15F86AE5AD5A5` |
-| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `9AEB07866641659936E7B97251B54B243A01EC0B4536E73714F0E6105BE4B867` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `9515E72267F2731691880633DD071615C14C5F7634D6E18AB1A827C211017E5F` |
+| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `4E26496E333CCA352B4296CBDC52D793C018840E2B6686CBC07A43BFE141F072` |
 
 <a id="en-credits"></a>
 ## Credits & License
@@ -291,8 +291,8 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | Archivo | Arquitectura | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `BDD514DFFE27329B67A722B8FA2597F29B158D52D03A66B1FED15F86AE5AD5A5` |
-| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `9AEB07866641659936E7B97251B54B243A01EC0B4536E73714F0E6105BE4B867` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `9515E72267F2731691880633DD071615C14C5F7634D6E18AB1A827C211017E5F` |
+| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `4E26496E333CCA352B4296CBDC52D793C018840E2B6686CBC07A43BFE141F072` |
 
 <a id="es-creditos"></a>
 ## Creditos y Licencia

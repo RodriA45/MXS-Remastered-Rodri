@@ -1,3 +1,9 @@
+# v2.4.1 Win32 (Rodri Edition — 2017 Bugfix Update) | 2026-12-27
+- **Fixed curved berm sawtooth dark triangles (`postfx_shaders.h`):** blended `BroadNormal` into near-field `u_shadowGround` (`sunSide`) with a softer grazing ramp so low-poly terrain facets on ruts and berms never flip abruptly into dark triangle staircases at sunset or low sun angles
+- **Fixed Replay Controls bar (`H`), Standings, Lap Timer, Radar & Best Lap Ghost on 2017 (`TryLoad2017Heightmap`):** wired `gamertags::SetWorldSize(world)`, `laptimer::SetTerrain(spacing)` and `terrain::SetGridUnit/SetMapSize` when loading 2017 track heightmaps from disk/`.saf`, unlocking demo coordinate matching (`replayfeed`) on `mx-2017-01-08-1331.exe`
+- **Fixed `Bike damage` (`WHOLE RACE` / `TILL BACK ON`) on 2017:** removed the `DisplayList` early return in `PaintBikeDamage`, injected GLSL 1.10-safe `u_mx_dmg` deformation (`mx_apply_dmg2017`) into 2017 bike shaders (0 extra varyings), and switched uniform lookups/uploads to ARB-capable resolvers
+- **Fixed 3D Garage grey clay bike & helmet after riding in 3rd person:** fixed `PreviewNoteBikePart` and `TrickHelmet` so 2017 rigid DisplayList bike & helmet shaders (`FindSkinned == nullptr`) are captured live into the 3D Garage with their real colors/graphics (including `.png.scram`)
+
 # v2.4 Win32 (Rodri Edition) | 2026-12-26
 MXS-Remastered-Rodri v2.4 Win32 - Full Voaks testing port (3D Garage, Modern Menu, DYNO, Trick Editor, 3D Loading Screen) + Custom Music Folder, Best Lap Ghost, Animated Trick Previews, Experimental Physics, Autumn Fix & ES/EN Menu
 
