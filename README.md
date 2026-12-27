@@ -9,7 +9,7 @@
 ![Target](https://img.shields.io/badge/Target-MX%20Simulator%202017%20Snapshot-111827?style=for-the-badge&labelColor=1f2937)
 ![Pipeline](https://img.shields.io/badge/Pipeline-OpenGL%201.x%20%E2%86%92%20GLSL%20150-111827?style=for-the-badge&labelColor=1f2937)
 ![Base](https://img.shields.io/badge/Base-Voaks%2FMXS--Remastered%20testing%20(85bc352)-111827?style=for-the-badge&labelColor=1f2937)
-![Release](https://img.shields.io/badge/Version-v2.6.1%20Win32-111827?style=for-the-badge&labelColor=e11d48)
+![Release](https://img.shields.io/badge/Version-v2.6.2%20Win32-111827?style=for-the-badge&labelColor=e11d48)
 ![License](https://img.shields.io/badge/Free%20Port-Credited%20%26%20Authorized-111827?style=for-the-badge&labelColor=1f2937)
 
 <br />
@@ -85,14 +85,14 @@
 <a id="en-overview"></a>
 ## Overview
 
-**MXS-Remastered-Rodri (v2.6.1 Win32)** is a **32-bit (`Win32`)** port of [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (`testing` branch `85bc352`, ported with explicit permission from **Voaks**, keeping full credit and 100% free), engineered at the OpenGL call level to run natively on the classic **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)**, and enhanced with Rodri Edition extras.
+**MXS-Remastered-Rodri (v2.6.2 Win32)** is a **32-bit (`Win32`)** port of [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (`testing` branch `85bc352`, ported with explicit permission from **Voaks**, keeping full credit and 100% free), engineered at the OpenGL call level to run natively on the classic **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)**, and enhanced with Rodri Edition extras.
 
 While the upstream project targets modern 64-bit MX Simulator builds using OpenGL 3.x+ shader pipelines, this edition bridges the 2017 fixed-function + `GL_ARB_shader_objects` + `Display List` engine directly into the full modern `GLSL 150` rendering, 3D Garage, Modern Menu, 3D Trick Editor, physics crash ragdoll, weather, shadow-map, custom music player, Best Lap Ghost, and dynamic first-person camera pipeline — without modifying any stock game file or `.saf` archive.
 
 <a id="en-features"></a>
-## Key Features (v2.6.1 Win32)
+## Key Features (v2.6.2 Win32)
 
-| Module | Stock MX Simulator 2017 | MXS-Remastered-Rodri (v2.6.1 Win32) |
+| Module | Stock MX Simulator 2017 | MXS-Remastered-Rodri (v2.6.2 Win32) |
 | :--- | :--- | :--- |
 | **RTX Ray Tracing (BETA — NEW)** | Static flat lighting | **Unlocked GPU Ray Tracing (`GRAPHICS > RTX`, OFF by default)** with **2017 CPU-to-GPU heightmap bridge (`R32F`)**: ray-traced hill shadows, multi-bounce dirt Global Illumination (`Bounce light`), glossy plastic/ground `Reflections`, `Realistic dirt`, and `LOW / MEDIUM / HIGH / ULTRA` quality presets |
 | **Skate 3 X-Ray Broken Bones (NEW)** | No crash injury telemetry | **Optional Skate 3 "Hall of Meat" X-Ray HUD (`EXPERIMENTAL > Broken bones (X-Ray)`, OFF by default)**: real-time 12-zone impact tracking (works with Ragdoll **ON or OFF**), animated X-ray skeleton with amber sprains & flashing crimson fractures, live `$` medical bill, peak km/h & G-force, and procedural **Bone crunch sound** slider |
@@ -105,7 +105,7 @@ While the upstream project targets modern 64-bit MX Simulator builds using OpenG
 | **Physics & Damage** | Static plastics & stock falls | **Full `Bike damage` on 2017** (plastics, bars, breakable visor, **bent rims, broken shocks & detached rolling wheels**), **`Moving chain`** (animated chain links), **`Auto leg swag`**, **`Fender flex & slap`**, **`Chain slap`** audio (`SOUNDS`), and **Physics Crash Ragdoll** with custom **`Stand up & grab bike`** toggle (all crash ragdoll options **OFF by default**) |
 | **Lighting, Shadows & Weather** | Static track light, no weather | Dynamic time of day (`00:00`–`24:00`), `Natural lighting`, `Stadium lights`, `Headlight`, real-time shadow maps (`2048`/`4096`/`8192`), AO, `Tilled dirt`, `Realistic dirt`, `Rain` + puddles, smooth `Snow`, and `Autumn` with steep-berm leaf slope fix |
 | **HUD, Radar & Replays** | Stock HUD only | `LapTimer`, `Speedometer`, `Standings` (TV skins & popups), `Radar`, `Track map numbers`, `GamerTags`, `RacingFlags`, **FPS Counter**, `Replay controls` (timeline, free cam keyframes, green screen, GoPro mounts, panning & wheel blur) |
-| **Live Overlay & Presets** | Manual config editing | **Bilingual menu (`ENGLISH` / `ESPANOL`)** via <kbd>E</kbd>, 1-click **Quick Graphics Presets** (`LOW / MEDIUM / HIGH / ULTRA`), 5 switchable presets, shareable preset codes, and `Export Logs` |
+| **Live Overlay & Presets** | Manual config editing | **Full Bilingual Menu (`ENGLISH` / `ESPAÑOL` with real `Ñ`/accents + 100% translated hover tooltips)** via <kbd>E</kbd>, 1-click **Quick Graphics Presets** (`LOW / MEDIUM / HIGH / ULTRA`), 5 switchable presets, shareable preset codes, and `Export Logs` |
 
 <a id="en-music-ghost"></a>
 ## Custom Music Folder & Best Lap Ghost
@@ -175,7 +175,7 @@ MXS-Remastered-Rodri/
 4. Launch the game normally from `mx-2017-01-08-1331.exe`.
 5. Press <kbd>E</kbd> anytime to open the **MXS Remastered** menu:
    - Pick **LOW / MEDIUM / HIGH / ULTRA** in **GRAPHICS** for instant tuning.
-   - Switch between **ENGLISH / ESPANOL** in **OTHER > Menu language**.
+   - Switch between **ENGLISH / ESPAÑOL** in **OTHER > Menu language** (all labels & hover tooltips translated).
    - Hover tricks in **EXPERIMENTAL** to watch their live animated previews.
    - Enable **Best lap ghost** in **GAMEPLAY > RACE**.
    - Drop your favorite `.mp3` / `.wav` songs in `MXS_REMASTERED_music\` for custom garage music!
@@ -202,7 +202,7 @@ Delete `opengl32.dll` and any `MXS_REMASTERED*` files/folders from your MX Simul
 <a id="en-integrity"></a>
 ## Integrity & Verification
 
-Verify that `opengl32.dll` matches the official v2.6.1 Win32 release hash before running:
+Verify that `opengl32.dll` matches the official v2.6.2 Win32 release hash before running:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
@@ -210,8 +210,8 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | File | Architecture | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `1F66D3C0B50B6E2740003317DF0920B5F352C916849CE229236BDA4F5965B14D` |
-| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `BA1F886E4C4C3D1A87B448A50E86CD2C6C2B8FFD3DDCC778D2EDA0730621BCEF` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `9ED2E7E113AC2868192F9396ABA60AC51571C7C379D745869DE601E5FA2FDCB3` |
+| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `C2DEF468CA5A79BF143DD61ED1DE7E486FAD93450B374C474B300982574570CD` |
 
 <a id="en-credits"></a>
 ## Credits & License
@@ -239,14 +239,14 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 <a id="es-resumen"></a>
 ## Resumen
 
-**MXS-Remastered-Rodri (v2.6.1 Win32)** es el port compilado en **32 bits (`Win32`)** de [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (rama `testing` `85bc352`, porteado con permiso explicito de **Voaks**, manteniendo todos los creditos y 100% gratis), adaptado a nivel de llamadas OpenGL para correr de forma nativa en **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)** y ampliado con funciones exclusivas de la Rodri Edition.
+**MXS-Remastered-Rodri (v2.6.2 Win32)** es el port compilado en **32 bits (`Win32`)** de [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (rama `testing` `85bc352`, porteado con permiso explicito de **Voaks**, manteniendo todos los creditos y 100% gratis), adaptado a nivel de llamadas OpenGL para correr de forma nativa en **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)** y ampliado con funciones exclusivas de la Rodri Edition.
 
 Conecta el motor clasico de 2017 (`OpenGL 1.x` + `GL_ARB_shader_objects` + `Display Lists`) con todo el pipeline moderno `GLSL 150`: **Garaje 3D**, **Menu Moderno**, **DYNO**, **Editor de Trucos 3D**, **Pantalla de Carga 3D**, **Reproductor de Musica Propia**, **Fantasma de Mejor Vuelta**, **Vistas Previas Animadas de Trucos**, **Fisica Experimental** y **Menu Bilingue (Espanol / Ingles)**, sin modificar ningun archivo original del juego.
 
 <a id="es-caracteristicas"></a>
-## Novedades y Caracteristicas (v2.6.1 Win32)
+## Novedades y Caracteristicas (v2.6.2 Win32)
 
-| Modulo | MX Simulator 2017 Original | MXS-Remastered-Rodri (v2.6.1 Win32) |
+| Modulo | MX Simulator 2017 Original | MXS-Remastered-Rodri (v2.6.2 Win32) |
 | :--- | :--- | :--- |
 | **Ray Tracing RTX (BETA — NUEVO)** | Iluminacion plana fija | **Motor RTX desbloqueado (`GRAFICOS > Ray Tracing (RTX)`, desactivado por defecto)** con **puente de heightmap 2017 a GPU (`R32F`)**: sombras de colinas por trazado de rayos, luz de rebote (`GI`), reflejos en plasticos/tierra, tierra realista y calidades `LOW / MEDIUM / HIGH / ULTRA` |
 | **Huesos Rotos Rayos X tipo Skate 3 (NUEVO)** | Sin indicador de impactos | **HUD opcional de Rayos X tipo Skate 3 (`EXPERIMENTAL > Huesos rotos (Rayos X)`, desactivado por defecto)**: detecta impactos reales en 12 zonas (funciona con Ragdoll **activado o desactivado**), esqueleto animado con esguinces ambar y fracturas en rojo parpadeante, factura medica `$`, km/h y fuerzas G pico, mas **Sonido de fracturas** regulable |
@@ -259,7 +259,7 @@ Conecta el motor clasico de 2017 (`OpenGL 1.x` + `GL_ARB_shader_objects` + `Disp
 | **Fisica, Danos y Caidas** | Plasticos rigidos y caidas stock | **`Bike damage` completo en 2017** (plasticos, manillar, visera rompible, **llantas dobladas, amortiguadores rotos y ruedas que se salen**), **`Cadena animada`** (`Moving chain`), **`Leg swag automatico`**, **`Flexion de guardabarros`**, sonido **`Golpe de cadena`** (`SONIDOS`) y **Ragdoll fisico en caidas** con interruptor **`Levantarse y buscar moto`** (todo ragdoll **desactivado por defecto**) |
 | **Iluminacion, Sombras y Clima** | Luz fija, sin clima | Hora dinamica (`00:00`–`24:00`), `Iluminacion natural`, `Luces de estadio`, `Faro delantero`, sombras en tiempo real (`2048`/`4096`/`8192`), AO, `Tierra rastrillada`, `Tierra realista`, `Lluvia` con charcos, `Nieve` suavizada y `Otono` con arreglo de hojas estiradas en peraltes |
 | **HUD, Radar y Repeticiones** | HUD basico | `Cronometro`, `Velocimetro`, `Tabla de posiciones`, `Radar de proximidad`, `Numeros en minimapa`, `Nombres`, `Banderas`, **Contador de FPS**, y `Controles de repeticion` completos (linea de tiempo, camara libre, GoPro, desenfoque de paneo y ruedas) |
-| **Menu Bilingue y Presets** | Edicion manual de archivos | Menu en **Espanol / Ingles** (`OTROS > Idioma del menu`), **Presets rapidos de graficos** en 1 clic (`BAJO / MEDIO / ALTO / ULTRA`), 5 presets guardables, codigos compartibles y `Exportar Logs` |
+| **Menu Bilingue y Presets** | Edicion manual de archivos | Menu completo en **ESPAÑOL / ENGLISH** (`OTROS > Idioma del menú`) con **`Ñ`/tildes reales y 100% de las explicaciones laterales traducidas**, **Presets rapidos de graficos** en 1 clic (`BAJO / MEDIO / ALTO / ULTRA`), 5 presets guardables, codigos compartibles y `Exportar Logs` |
 
 <a id="es-musica-fantasma"></a>
 ## Como usar la Musica Propia y el Modo Fantasma
@@ -275,7 +275,7 @@ Conecta el motor clasico de 2017 (`OpenGL 1.x` + `GL_ARB_shader_objects` + `Disp
 3. Copia `opengl32.dll`, `MXS_REMASTERED.ini` y `MXS_REMASTERED_patch_notes.txt` directamente en la carpeta donde esta `mx-2017-01-08-1331.exe`.
 4. Inicia el juego normalmente desde `mx-2017-01-08-1331.exe`.
 5. Presiona <kbd>E</kbd> para abrir el menu de **MXS Remastered**:
-   - Cambia el idioma a **ESPANOL** en **OTROS > Menu language**.
+   - Cambia el idioma a **ESPAÑOL** en **OTROS > Menu language** (todos los nombres y explicaciones al pasar el mouse están traducidos).
    - Elegi un preset rapido (**BAJO / MEDIO / ALTO / ULTRA**) en **GRAFICOS**.
    - Pasa el mouse por los trucos en **EXPERIMENTAL** para ver la animacion en vivo.
    - Presiona **GUARDAR** para conservar tu configuracion.
@@ -307,8 +307,8 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | Archivo | Arquitectura | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `1F66D3C0B50B6E2740003317DF0920B5F352C916849CE229236BDA4F5965B14D` |
-| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `BA1F886E4C4C3D1A87B448A50E86CD2C6C2B8FFD3DDCC778D2EDA0730621BCEF` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `9ED2E7E113AC2868192F9396ABA60AC51571C7C379D745869DE601E5FA2FDCB3` |
+| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `C2DEF468CA5A79BF143DD61ED1DE7E486FAD93450B374C474B300982574570CD` |
 
 <a id="es-creditos"></a>
 ## Creditos y Licencia
@@ -317,5 +317,5 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 - **Portabilidad 32-bit, ingenieria de compatibilidad Snapshot 2017, reproductor de musica propia, fantasma de mejor vuelta, vistas previas animadas, menu bilingue, presets y empaquetado:** **[Rodri (RodriA45)](https://github.com/RodriA45)**.
 
 <div align="right">
-  <sub>MXS-Remastered-Rodri v2.6.1 Win32 &mdash; Adapted &amp; signed by <a href="https://github.com/RodriA45"><strong>RodriA45</strong></a></sub>
+  <sub>MXS-Remastered-Rodri v2.6.2 Win32 &mdash; Adapted &amp; signed by <a href="https://github.com/RodriA45"><strong>RodriA45</strong></a></sub>
 </div>
