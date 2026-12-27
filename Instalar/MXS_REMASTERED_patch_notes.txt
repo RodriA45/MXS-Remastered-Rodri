@@ -1,3 +1,8 @@
+# v2.6.3 Win32 (Air Tire Spin Circular Roost + Full Spanish ESPAÑOL) | 2026-12-27
+- **New Physics Effect — `Air tire spin roost` / `Roost circular en el aire` (`GRAPHICS > TIRE MARKS & ROOST`, toggleable ON/OFF):**
+  - Tracks dirt loaded onto the rear knobby treads while riding and monitors live rear-wheel angular speed (`rad/s`) in mid-air
+  - When you **brake-tap -> clutch-dump** or **panic-rev** over a jump, centrifugal force flings 3D dirt clods, crumbs, fine dust, autumn leaves, and rain water spray **tangentially around the 3D rear-wheel plane** in a realistic expanding circular spiral halo
+
 # v2.6.2 Win32 (Full Spanish ESPAÑOL Translation + Accents/Ñ + Tooltips) | 2026-12-27
 - **Full Spanish (`ESPAÑOL`) Menu & Side-Card Help Tooltips (`OTHER > Idioma del menú`):**
   - Added full Latin-1 Spanish glyphs (`Ñ ñ Á É Í Ó Ú Ü á é í ó ú ü ¡ ¿`) to the supersampled font atlas (`glyphs.cpp`) and UTF-8 Latin-1 text renderer (`overlay.cpp`), fixing `"ESPANOL"` -> **`ESPAÑOL`** and crisp Spanish accents everywhere (including `CÁMARA`, `GRÁFICOS`, `REPETICIÓN`, `OTOÑO`, and the X-Ray Broken Bones HUD)
