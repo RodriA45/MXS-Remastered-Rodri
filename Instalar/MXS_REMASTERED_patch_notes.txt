@@ -1,3 +1,13 @@
+# v2.5 Win32 (Voaks testing 85bc352 port + Rodri Edition) | 2026-12-27
+- **Synced to official `Voaks/MXS-Remastered` (`testing` branch, commit `85bc352`):**
+  - **Wheels & shocks fall off / bend with `Bike damage`:** bent rims (`u_mx_dmg.x > 2.5` ported to 2017 GLSL 1.10), broken fork legs, swingarm/shock damage and rolling detached wheels
+  - **Moving chain (`Moving chain`):** animated chain links synced to rear wheel rotation
+  - **Boot colorway customization (`GARAGE > BOOTS`):** first iteration of part-by-part boot color customization (`Fox 360` & `Alpinestars Tech 10`) in the 3D Garage
+  - **Modern Server Browser (`MULTIPLAYER`):** built-in server list with live ping, track detection/links, and server index fixes
+  - **Auto leg swag (`Auto leg swag`):** choose manual button, automatic in whips, or automatic on every jump
+  - **Menu & visuals polish:** combined `RIDE` & `DYNO` tabs, fixed missing tuffblocks in 3D background, improved roost dirt, `engine_hold`, and refreshed 3D Garage lighting
+- **Includes all v2.4.1 2017 bugfixes & Rodri Edition extras:** smooth berm shadows (no dark sawtooth triangles), 2017 Replay/Standings/LapTimer/Best Lap Ghost world-width wiring, 2017 3D Garage bike/helmet capture, Custom Music Folder (`MXS_REMASTERED_music\`), Animated Trick Hover Previews, Bilingual Menu (`EN/ES`), Quick Graphics Presets (`LOW/MEDIUM/HIGH/ULTRA`), FPS Counter, Steeze Air Only, Pants Wind Flow, Fender Flex & Slap, Chain Slap audio, and Autumn slope fix
+
 # v2.4.1 Win32 (Rodri Edition — 2017 Bugfix Update) | 2026-12-27
 - **Fixed curved berm sawtooth dark triangles (`postfx_shaders.h`):** blended `BroadNormal` into near-field `u_shadowGround` (`sunSide`) with a softer grazing ramp so low-poly terrain facets on ruts and berms never flip abruptly into dark triangle staircases at sunset or low sun angles
 - **Fixed Replay Controls bar (`H`), Standings, Lap Timer, Radar & Best Lap Ghost on 2017 (`TryLoad2017Heightmap`):** wired `gamertags::SetWorldSize(world)`, `laptimer::SetTerrain(spacing)` and `terrain::SetGridUnit/SetMapSize` when loading 2017 track heightmaps from disk/`.saf`, unlocking demo coordinate matching (`replayfeed`) on `mx-2017-01-08-1331.exe`
