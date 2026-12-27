@@ -1,3 +1,13 @@
+# v2.6 Win32 (RTX Beta + Skate 3 X-Ray + Track Browser) | 2026-12-27
+- **RTX Ray Tracing Unlocked (`GRAPHICS > RTX`, Beta — OFF by default) + 2017 Heightmap Bridge:**
+  - Unlocks Voaks's GPU ray-traced lighting engine (`RTX`, `LOW / MEDIUM / HIGH / ULTRA` quality, `Bounce light` GI, `Reflections`, and `Realistic dirt`) directly in the `GRAPHICS` menu
+  - Added `postfx::SetRtxHeights2017` so MX Simulator 2017 Snapshot uploads the track's full `terrain.hf + terrain.png` heightmap (`R32F`) straight to the GPU for real ray-traced hill shadows, multi-bounce dirt GI, and reflections on 2017
+- **Skate 3 "Hall of Meat" X-Ray Broken Bones HUD + Crunch Sound (`EXPERIMENTAL > Broken bones (X-Ray)`, OFF by default):**
+  - Tracks real 3D impact decelerations across 12 anatomical zones (`Skull`, `Neck`, `Collarbone`, `Ribcage`, `Spine`, `Pelvis`, `Left/Right Arm`, `Left/Right Wrist`, `Left/Right Leg`) during hard crashes — works **both with `Ragdoll in crashes` ON and OFF**
+  - Displays a sleek bilingual (`EN / ES`) X-Ray skeleton card on impact with cyan intact bones, amber sprains, flashing crimson fractures, animated scanner line, peak km/h & G-force, live `$` medical bill counter, and procedural bone crunch audio (`Bone crunch sound` slider), fading out automatically once you're back riding
+- **Single-Player Track Browser (`Choose Track`, Server-Browser-style table + track photo preview):**
+  - Replaces MX Simulator's paginated `Choose Track` list with the modern split table: instant search, persistent Favorites (`MXS_REMASTERED_tracks.txt`), `ALL / FAVORITES / BEST LAP / SAF PACKS` filters, top-down shaded track photo with `INSTALLED` badge, elevation & Best Ghost PB stats, `CLASSIC LIST` fallback, plus a **Live Track Preview Card** on `New Race`, `Time Trial` & `Points Series`
+
 # v2.5.1 Win32 (Rodri Edition — Single-Player Track Browser) | 2026-12-27
 - **Single-Player Track Browser (`Choose Track`, Server-Browser-style table + track photo preview):**
   - Replaces MX Simulator's paginated `Choose Track` list with the same modern split table used by the Multiplayer Server Browser: instant search (by track name, folder or `.saf` pack), persistent Favorites (`MXS_REMASTERED_tracks.txt`), `ALL / FAVORITES / BEST LAP / SAF PACKS` filter tabs, `RESCAN` button, elevation & saved Best Lap Ghost PB column, and a `CLASSIC LIST` fallback button
