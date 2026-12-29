@@ -8,8 +8,8 @@
 ![Architecture](https://img.shields.io/badge/Architecture-Win32%20(x86)-111827?style=for-the-badge&labelColor=e11d48)
 ![Target](https://img.shields.io/badge/Target-MX%20Simulator%202017%20Snapshot-111827?style=for-the-badge&labelColor=1f2937)
 ![Pipeline](https://img.shields.io/badge/Pipeline-OpenGL%201.x%20%E2%86%92%20GLSL%20150-111827?style=for-the-badge&labelColor=1f2937)
-![Base](https://img.shields.io/badge/Base-Voaks%2FMXS--Remastered%20testing%20(85bc352)-111827?style=for-the-badge&labelColor=1f2937)
-![Release](https://img.shields.io/badge/Version-v2.7%20Win32-111827?style=for-the-badge&labelColor=e11d48)
+![Base](https://img.shields.io/badge/Base-Voaks%2FMXS--Remastered%20testing%20(b095896)-111827?style=for-the-badge&labelColor=1f2937)
+![Release](https://img.shields.io/badge/Version-v2.8%20Win32-111827?style=for-the-badge&labelColor=e11d48)
 ![License](https://img.shields.io/badge/Free%20Port-Credited%20%26%20Authorized-111827?style=for-the-badge&labelColor=1f2937)
 
 <br />
@@ -85,26 +85,26 @@
 <a id="en-overview"></a>
 ## Overview
 
-**MXS-Remastered-Rodri (v2.7 Win32)** is a **32-bit (`Win32`)** port of [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (`testing` branch `85bc352`, ported with explicit permission from **Voaks**, keeping full credit and 100% free), engineered at the OpenGL call level to run natively on the classic **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)**, and enhanced with Rodri Edition extras.
+**MXS-Remastered-Rodri (v2.8 Win32)** is a **32-bit (`Win32`)** port of [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (`testing` branch `b095896`, ported with explicit permission from **Voaks**, keeping full credit and 100% free), engineered at the OpenGL call level to run natively on the classic **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)**, and enhanced with Rodri Edition extras.
 
-While the upstream project targets modern 64-bit MX Simulator builds using OpenGL 3.x+ shader pipelines, this edition bridges the 2017 fixed-function + `GL_ARB_shader_objects` + `Display List` engine directly into the full modern `GLSL 150` rendering, 3D Garage, Modern Menu, 3D Trick Editor, physics crash ragdoll, weather, shadow-map, custom music player, Best Lap Ghost, and dynamic first-person camera pipeline — without modifying any stock game file or `.saf` archive.
+While the upstream project targets modern 64-bit MX Simulator builds using OpenGL 3.x+ shader pipelines, this edition bridges the 2017 fixed-function + `GL_ARB_shader_objects` + `Display List` engine directly into the full modern `GLSL 150` rendering, 3D Garage, Modern Menu, 3D Trick Editor, physics crash ragdoll, official Hall of Meat 3D X-Ray, weather, shadow-map, custom music player, Best Lap Ghost, and dynamic first-person camera pipeline — without modifying any stock game file or `.saf` archive.
 
 <a id="en-features"></a>
-## Key Features (v2.7 Win32)
+## Key Features (v2.8 Win32)
 
-| Module | Stock MX Simulator 2017 | MXS-Remastered-Rodri (v2.7 Win32) |
+| Module | Stock MX Simulator 2017 | MXS-Remastered-Rodri (v2.8 Win32) |
 | :--- | :--- | :--- |
-| **RTX Ray Tracing (BETA)** | Static flat lighting | **Unlocked GPU Ray Tracing (`GRAPHICS > RTX`, OFF by default)** with **async 2017 CPU-to-GPU heightmap bridge (`R32F`)**: smooth analytical berm normals (no sawtooth triangles), tuned atmospheric haze, ray-traced hill shadows, multi-bounce dirt GI (`Bounce light`), glossy plastic/ground `Reflections`, `Realistic dirt`, and `LOW / MEDIUM / HIGH / ULTRA` quality presets |
-| **Skate 3 X-Ray Broken Bones** | No crash injury telemetry | **Optional Skate 3 "Hall of Meat" X-Ray HUD (`EXPERIMENTAL > Broken bones (X-Ray)`, OFF by default)**: real-time 12-zone impact tracking (works with Ragdoll **ON or OFF**), animated X-ray skeleton with amber sprains & flashing crimson fractures, live `$` medical bill, peak km/h & G-force, and procedural **Bone crunch sound** slider |
-| **3D Garage, Boots & Servers** | Classic 2D menus only | Full **3D Garage** (combined **RIDE** & **DYNO** tabs, **GARAGE > BOOTS** part-by-part colorway customizer for Fox 360 & Tech 10, **Wardrobe** incl. live 2017 bike/helmet/gear capture & `.png.scram`), **Modern Server Browser (`MULTIPLAYER`)** with ping & track links, **3D Track Loading Screen**, and auto-filtering of unsupported `(2018)` bikes on 2017 |
+| **Vulkan Ray Tracing (RTX — Optional)** | Static flat lighting | **Voaks's Vulkan Hardware Ray Tracing (`GRAPHICS > RAY TRACING`, OFF by default)** with 2017 async heightmap (`rt::WorldHeights`) & billboard bridge, `LOW / MEDIUM / HIGH / ULTRA`, 6 camera looks (`NATURAL / CAMERA / FILM / PUNCHY / VIVID / SOFT`), `Bounced light`, `Reflections`, `Dirt relief`, `Light in the air`, `Cloud shade`, and `Ray tracing on / off` hotkey *(auto-disables safely as `NOT ON THIS PC` on drivers without 32-bit `VK_KHR_ray_query`)* |
+| **Official Hall of Meat X-Ray (NEW)** | No crash injury telemetry | **Voaks's Official 3D X-Ray Broken Bones Counter (`EXPERIMENTAL > Broken bones counter` + `Bone crack sound`)**: real 3D skeleton injury tracking, sampled bone crack audio, draggable/resizable HUD card, hospital bill, crash verdict, and persistent worst-crash records |
+| **3D Garage, Boots & Recursive `.saf`** | Classic 2D menus only | Full **3D Garage** (auto bike wheel leveling, combined **RIDE** & **DYNO**, **GARAGE > BOOTS** colorway customizer for Fox 360 & Tech 10, **Wardrobe** incl. live 2017 capture & `.png.scram`), **Recursive `.saf` subfolder scanner (`game_packs`)**, **Modern Server Browser (`MULTIPLAYER`)**, **3D Track Loading Screen**, and auto-filtering of `(2018)` bikes on 2017 |
 | **Single-Player Track Browser** | Paginated text-only `Choose Track` list | **Server-Browser-style Single-Player Track Browser** over `Choose Track` with instant search, persistent Favorites (`MXS_REMASTERED_tracks.txt`), `ALL / FAVORITES / BEST LAP / SAF PACKS` filters, top-down shaded track photo preview with `INSTALLED` badge, elevation & Best Ghost PB stats, `CLASSIC LIST` fallback, plus a **Live Track Preview Card** on `New Race`, `Time Trial` & `Points Series` |
 | **Custom Music Player** | Silent main menu | Drop your own `.mp3` / `.wav` / `.m4a` / `.aac` / `.wma` / `.flac` songs into `MXS_REMASTERED_music\` with top-right **Prev / Mute / Vol - / Vol + / Next** bar (falls back to built-in track when empty) |
-| **Best Lap Ghost (Upgraded)** | No lap ghost | Automatic per-track 30 Hz PB recorder (`MXS_REMASTERED_ghosts\`) + **solid shaded 3D holographic motocross bike & rider** + **wide luminous racing-line ribbon** (`GAMEPLAY > RACE`) |
-| **Animated Trick Previews** | Text-only descriptions | Hovering any trick in `E > EXPERIMENTAL` displays a **live animated vector bike + rider preview** inside the responsive help card (adapts automatically on small/windowed screens) |
-| **3D Trick Editor & Rider** | Stock rider pose only | Official **Interactive 3D Trick Editor**, **My Tricks** (up to 5 custom tricks), **`Kiss of Death / Vertical Stand-Up` trick** (opens with vertical FMX handstand on `ALTERNATE`), **Rider Position Editor**, **Rider steeze** (+ **`Air only`** sub-toggle), **Female rider** + dynamic hair, **Rider size** (`80%-120%`), **Back arch**, **Jersey flow** (+ boosted **`Pants wind flow`**), **Untucked jersey**, **Shifting foot & sound**, **Clutch & brakes**, **Walk when backing up**, **One foot down**, **Goggle tear-off** + dirt, and **blip-free animation stability** |
-| **Physics & Damage** | Static plastics & stock falls | **Full `Bike damage` on 2017** (clean shader cleanup preventing invisible/warped parts, plastics, bars, breakable visor, **bent rims, broken shocks & detached rolling wheels**), **`Air tire spin roost`** (mid-air circular tangential dirt/dust/water ring on brake-tap -> clutch-dump / panic rev), **`Moving chain`** (animated chain links), **`Auto leg swag`**, standalone **`Fender flex & slap`**, **`Chain slap`** audio (`SOUNDS`), and **Physics Crash Ragdoll** with custom **`Stand up & grab bike`** toggle (all crash ragdoll options **OFF by default**) |
-| **Lighting, Shadows & Weather** | Static track light, no weather | Dynamic time of day (`00:00`–`24:00`), `Natural lighting`, `Stadium lights`, `Headlight`, real-time shadow maps (`2048`/`4096`/`8192`), smooth berm shading, AO, `Tilled dirt`, `Realistic dirt`, `Rain` + puddles, smooth `Snow`, and `Autumn` with steep-berm leaf slope fix |
-| **HUD, Radar & Replays** | Stock HUD only | `LapTimer`, `Speedometer`, `Standings` (TV skins & popups), `Radar`, **live 3D `Dab indicator`** (syncs sitting/standing posture directly from rider skeleton), **2017 `Track map numbers`**, `GamerTags`, `RacingFlags`, **FPS Counter**, and **2017 `Replay controls`** (works on saved demos even with Record Demo OFF, timeline, free cam keyframes, green screen, GoPro mounts, 3rd-person lock, panning & wheel blur) |
+| **Best Lap Ghost (3D Holographic)** | No lap ghost | Automatic per-track 30 Hz PB recorder (`MXS_REMASTERED_ghosts\`) + **solid shaded 3D holographic motocross bike & rider** + **wide luminous racing-line ribbon** (`GAMEPLAY > RACE`) + **Ghost Camera Shield** (native translucent ghosts never hijack `CrashCamera`) |
+| **Animated Trick Previews & 1st-Person Tricks** | Text-only descriptions | Hovering any trick in `E > EXPERIMENTAL` displays a **live animated vector bike + rider preview** + optional **Experimental `First-person tricks` (`BETA`, OFF by default)** with dynamic head-cam view for Superman, Heel Clicker, Seat Grab, Taunt, Nac-Nac & Kiss of Death |
+| **3D Trick Editor, Whip Look & Pro Leg Swag** | Stock rider pose only | Official **Interactive 3D Trick Editor**, **My Tricks** (5 slots), **`Kiss of Death`**, **`Whip landing look`** (tracks 3D landing ramp with **`HoldNeck`** anatomical limits), **`Auto leg swag: PRO WHIP`** (Roczen/Deegan counter-balance swap on whip return) + **`Leg swag side` (`AUTO / LEFT / RIGHT`)**, **Rider Position Editor**, **Rider steeze** (+ **`Air only`**), **Female rider** + hair, **Jersey & pants flow**, **Untucked jersey**, **Shifting foot**, **Clutch & brakes**, **Walk back**, **One foot down**, **Goggle tear-off** |
+| **Physics, Roost & Ragdoll** | Static plastics & stock falls | **Full `Bike damage` on 2017** (plastics, bars, breakable visor, bent rims, broken shocks & detached wheels), **Official `Brake tap roost`** (360° tire ring on all bikes & replays), **Realistic `Water spray`** (rain/puddle sheets & beads), **`Moving chain`**, standalone **`Fender flex & slap`**, **`Chain slap`** audio, and **Crash Ragdoll** with **`Stand up & grab bike`**, **anti-void safety floor**, and optional **`Random crash launch`** (OFF by default) |
+| **Lighting, Shadows & Weather** | Static track light, no weather | Dynamic time of day (`00:00`–`24:00`), `Natural lighting`, `Stadium lights`, `Headlight`, real-time shadow maps (`2048`/`4096`/`8192`), smooth berm shading, AO, `Tilled dirt`, `Realistic dirt`, `Rain` + puddles + water sheets, smooth `Snow`, and `Autumn` with steep-berm leaf slope fix |
+| **HUD, Radar & Replays** | Stock HUD only | `LapTimer`, `Speedometer`, `Standings` (TV skins & popups), `Radar`, **calibrated live 3D `Dab indicator`** (syncs sitting/standing posture with no menu/1st-person inversion), **2017 `Track map numbers`**, `GamerTags`, `RacingFlags`, **FPS Counter**, and **2017 `Replay controls`** (works on saved demos even with Record Demo OFF, timeline, free cam keyframes, green screen, GoPro mounts, 3rd-person lock, panning & wheel blur) |
 | **Live Overlay & Presets** | Manual config editing | **Full Bilingual Menu (`ENGLISH` / `ESPAÑOL` with real `Ñ`/accents + 100% translated hover tooltips)** via <kbd>E</kbd>, 1-click **Quick Graphics Presets** (`LOW / MEDIUM / HIGH / ULTRA`), 5 switchable presets, shareable preset codes, and `Export Logs` |
 
 <a id="en-music-ghost"></a>
@@ -202,7 +202,7 @@ Delete `opengl32.dll` and any `MXS_REMASTERED*` files/folders from your MX Simul
 <a id="en-integrity"></a>
 ## Integrity & Verification
 
-Verify that `opengl32.dll` matches the official v2.7 Win32 release hash before running:
+Verify that `opengl32.dll` matches the official v2.8 Win32 release hash before running:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
@@ -210,8 +210,8 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | File | Architecture | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `24C2BDE7E987B4CBCDA2C2DEB37F8EA70AABD22E21C5EBAAAD56B506BF3F95C2` |
-| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `F56A384A094C65BB8FD8324917B991748AA7AB4D5D31BF96455FBCB5F413FDAB` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `7475C99D9E844D4202DD043A021A40B3C7EFCC6F40CB3C608D53EE5C476D7D16` |
+| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `049D5063FFED026D999A6FD6DA9D0E077D11AF41F4DCE3A8A024F7AFFEDAAA4F` |
 
 <a id="en-credits"></a>
 ## Credits & License
@@ -239,26 +239,26 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 <a id="es-resumen"></a>
 ## Resumen
 
-**MXS-Remastered-Rodri (v2.7 Win32)** es el port compilado en **32 bits (`Win32`)** de [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (rama `testing` `85bc352`, porteado con permiso explicito de **Voaks**, manteniendo todos los creditos y 100% gratis), adaptado a nivel de llamadas OpenGL para correr de forma nativa en **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)** y ampliado con funciones exclusivas de la Rodri Edition.
+**MXS-Remastered-Rodri (v2.8 Win32)** es el port compilado en **32 bits (`Win32`)** de [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (rama `testing` `b095896`, porteado con permiso explicito de **Voaks**, manteniendo todos los creditos y 100% gratis), adaptado a nivel de llamadas OpenGL para correr de forma nativa en **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)** y ampliado con funciones exclusivas de la Rodri Edition.
 
-Conecta el motor clasico de 2017 (`OpenGL 1.x` + `GL_ARB_shader_objects` + `Display Lists`) con todo el pipeline moderno `GLSL 150`: **Garaje 3D**, **Menu Moderno**, **DYNO**, **Editor de Trucos 3D**, **Pantalla de Carga 3D**, **Reproductor de Musica Propia**, **Fantasma de Mejor Vuelta**, **Vistas Previas Animadas de Trucos**, **Fisica Experimental** y **Menu Bilingue (Espanol / Ingles)**, sin modificar ningun archivo original del juego.
+Conecta el motor clasico de 2017 (`OpenGL 1.x` + `GL_ARB_shader_objects` + `Display Lists`) con todo el pipeline moderno `GLSL 150`: **Garaje 3D**, **Menu Moderno**, **DYNO**, **Editor de Trucos 3D**, **Hall of Meat oficial**, **Pantalla de Carga 3D**, **Reproductor de Musica Propia**, **Fantasma de Mejor Vuelta**, **Vistas Previas Animadas de Trucos**, **Fisica Experimental** y **Menu Bilingue (Espanol / Ingles)**, sin modificar ningun archivo original del juego.
 
 <a id="es-caracteristicas"></a>
-## Novedades y Caracteristicas (v2.7 Win32)
+## Novedades y Caracteristicas (v2.8 Win32)
 
-| Modulo | MX Simulator 2017 Original | MXS-Remastered-Rodri (v2.7 Win32) |
+| Modulo | MX Simulator 2017 Original | MXS-Remastered-Rodri (v2.8 Win32) |
 | :--- | :--- | :--- |
-| **Ray Tracing RTX (BETA)** | Iluminacion plana fija | **Motor RTX desbloqueado (`GRAFICOS > Ray Tracing (RTX)`, desactivado por defecto)** con **puente asincrono de heightmap 2017 a GPU (`R32F`)**: normales suaves en peraltes (sin serrucho), neblina atmosférica calibrada, sombras de colinas por trazado de rayos, luz de rebote (`GI`), reflejos en plasticos/tierra, tierra realista y calidades `LOW / MEDIUM / HIGH / ULTRA` |
-| **Huesos Rotos Rayos X tipo Skate 3** | Sin indicador de impactos | **HUD opcional de Rayos X tipo Skate 3 (`EXPERIMENTAL > Huesos rotos (Rayos X)`, desactivado por defecto)**: detecta impactos reales en 12 zonas (funciona con Ragdoll **activado o desactivado**), esqueleto animado con esguinces ambar y fracturas en rojo parpadeante, factura medica `$`, km/h y fuerzas G pico, mas **Sonido de fracturas** regulable |
-| **Garaje 3D, Botas y Servidores** | Menus 2D clasicos | **Garaje 3D** completo (pestanas **RIDE** y **DYNO** combinadas, personalizador de colores de botas **`GARAGE > BOOTS`** para Fox 360 y Tech 10, **Wardrobe** con captura en vivo 2017 de moto/casco/ropa y `.png.scram`), **Explorador de Servidores moderno (`MULTIPLAYER`)**, **Pantalla de Carga 3D** y filtro automatico de motos `(2018)` |
+| **Ray Tracing RTX Vulkan (Opcional)** | Iluminacion plana fija | **Motor Vulkan RTX oficial de Voaks (`GRAFICOS > RAY TRACING`, apagado por defecto)** con puente de heightmap 2017 (`rt::WorldHeights`), calidades `LOW / MEDIUM / HIGH / ULTRA`, 6 estilos (`NATURAL / CAMERA / FILM / PUNCHY / VIVID / SOFT`), luz de rebote, reflejos, relieve de tierra, luz en el aire y sombra de nubes *(se auto-desactiva limpio como `NOT ON THIS PC` en drivers sin `VK_KHR_ray_query` de 32 bits)* |
+| **Hall of Meat Oficial 3D (NUEVO)** | Sin indicador de impactos | **Contador oficial de huesos rotos de Voaks (`EXPERIMENTAL > Contador de huesos rotos` + `Sonido de fracturas`)**: esqueleto 3D de rayos X real, audio real sampleado de fracturas, tarjeta arrastrable/redimensionable, factura de hospital, veredicto y records guardados |
+| **Garaje 3D, Botas y `.saf` Recursivos** | Menus 2D clasicos | **Garaje 3D** completo (nivelado automatico de moto en caballete, pestanas **RIDE** y **DYNO**, **`GARAGE > BOOTS`** para Fox 360 y Tech 10, **Wardrobe** con captura en vivo 2017 y `.png.scram`), **escaneo recursivo de `.saf` en subcarpetas (`game_packs`)**, **Explorador de Servidores moderno**, **Pantalla de Carga 3D** y filtro de motos `(2018)` |
 | **Explorador de Pistas Un Jugador** | Lista paginada solo texto (`Choose Track`) | **Tabla moderna identica a Servidores** para elegir pistas en un jugador (`Choose Track`): buscador instantaneo, Favoritas guardadas (`MXS_REMASTERED_tracks.txt`), filtros `ALL / FAVORITES / BEST LAP / SAF PACKS`, **foto aerea de cada pista** con insignia `INSTALLED`, elevacion, record de Fantasma, boton `CLASSIC LIST` y **tarjeta de vista previa en vivo** en `New Race`, `Time Trial` y `Points Series` |
 | **Reproductor de Musica** | Menu sin musica | Carpeta automatica `MXS_REMASTERED_music\` para tus propios `.mp3` / `.wav` / `.m4a` / `.aac` / `.wma` / `.flac` con barra superior (`Anterior / Mute / Vol - / Vol + / Siguiente` + titulo) |
-| **Modo Fantasma (Mejorado)** | Sin fantasma de vuelta | **Fantasma de mejor vuelta (`Best lap ghost`)** automatico por pista (`MXS_REMASTERED_ghosts\`) con **moto y piloto 3D holograficos solidos sombreados** + **cinta luminosa ancha de trayectoria (`Linea del fantasma`)** |
-| **Vistas Previas de Trucos** | Solo texto | Al pasar el cursor por cualquier truco en `E > EXPERIMENTAL` se muestra una **mini-animacion vectorial en vivo** de la moto y el piloto (adaptable automaticamente a ventanas chicas) |
-| **Editor de Trucos 3D y Piloto** | Pose estatica original | **Editor de Trucos 3D interactivo**, **Mis Trucos** (hasta 5 trucos propios), **truco `Kiss of Death / Stand-Up Vertical`** (arranca con vertical FMX en `ALTERNATE`), **Editor de Posicion del Piloto**, **Steeze** (+ sub-opcion **`Solo en el aire`**), **Piloto mujer** con pelo dinamico, **Tamano del piloto**, **Arco de espalda**, **Camiseta al viento** (+ **`Pantalon al viento`** reforzado), **Camiseta por fuera**, **Pie al pasar cambios**, **Embrague y frenos**, **Caminar en reversa**, **Un pie abajo al frenar**, **Tear-off** y **proteccion anti-tirones de animacion** |
-| **Fisica, Danos y Caidas** | Plasticos rigidos y caidas stock | **`Bike damage` completo en 2017** (limpieza de shader evitando motos invisibles o piezas deformadas, plasticos, manillar, visera rompible, **llantas dobladas, amortiguadores rotos y ruedas que se salen**), **`Roost circular en el aire`** (anillo tangencial de tierra/polvo/agua al hacer brake tap -> clutch dump / panic rev en saltos), **`Cadena animada`** (`Moving chain`), **`Leg swag automatico`**, **`Flexion de guardabarros`** independiente, sonido **`Golpe de cadena`** (`SONIDOS`) y **Ragdoll fisico en caidas** con interruptor **`Levantarse y buscar moto`** (todo ragdoll **desactivado por defecto**) |
-| **Iluminacion, Sombras y Clima** | Luz fija, sin clima | Hora dinamica (`00:00`–`24:00`), `Iluminacion natural`, `Luces de estadio`, `Faro delantero`, sombras en tiempo real (`2048`/`4096`/`8192`), suavizado de peraltes, AO, `Tierra rastrillada`, `Tierra realista`, `Lluvia` con charcos, `Nieve` suavizada y `Otono` con arreglo de hojas estiradas en laderas |
-| **HUD, Radar y Repeticiones** | HUD basico | `Cronometro`, `Velocimetro`, `Tabla de posiciones`, `Radar de proximidad`, **Indicador sentado/parado sincronizado con el esqueleto 3D**, **`Numeros en minimapa` en 2017**, `Nombres`, `Banderas`, **Contador de FPS**, y **`Controles de repeticion` 2017** (activos en demos guardados aunque Record Demo este OFF, linea de tiempo, camara libre, GoPro, bloqueo 3ra persona, desenfoque de paneo y ruedas) |
+| **Modo Fantasma 3D + Blindaje** | Sin fantasma de vuelta | **Fantasma de mejor vuelta (`Best lap ghost`)** con **moto y piloto 3D holograficos solidos sombreados** + **cinta luminosa ancha (`Linea del fantasma`)** + **blindaje de camara con Ghost** (los ghosts translucidos nunca secuestran la camara) |
+| **Vistas Previas y Trucos en 1ra Persona** | Solo texto | Al pasar el cursor por cualquier truco en `E > EXPERIMENTAL` se muestra una **mini-animacion vectorial en vivo** + opcion experimental **`Trucos en 1ra persona` (`BETA`, apagado por defecto)** con camara de cabeza dinamica para Superman, Heel Clicker, Seat Grab, Taunt, Nac-Nac y Kiss of Death |
+| **Editor 3D, Mirada en Whips y Pro Leg Swag** | Pose estatica original | **Editor de Trucos 3D**, **Mis Trucos** (5 slots), **`Kiss of Death`**, **`Mirar aterrizaje en whips`** (mira la rampa de aterrizaje 3D con limite anatomico **`HoldNeck`**), **`Leg swag automatico: PRO WHIP`** (contrapeso estilo Roczen/Deegan al volver el whip) + **`Lado de Leg swag` (`AUTO / IZQ / DER`)**, **Editor de Posicion**, **Steeze** (+ **`Solo en el aire`**), **Piloto mujer** + pelo, **Camiseta y pantalon al viento**, **Camiseta por fuera**, **Pie al pasar cambios**, **Embrague y frenos**, **Caminar en reversa**, **Un pie abajo** y **Tear-off** |
+| **Fisica, Roost, Agua y Ragdoll** | Plasticos rigidos y caidas stock | **`Bike damage` completo en 2017** (plasticos, manillar, visera rompible, llantas dobladas, amortiguadores rotos y ruedas sueltas), **`Roost circular (Brake tap)` oficial** (360° en todas las motos y repeticiones), **Spray de agua realista en lluvia/charcos**, **`Cadena animada`**, **`Flexion de guardabarros`** independiente, sonido **`Golpe de cadena`** y **Ragdoll** con **`Levantarse y buscar moto`**, **tope anti-caida debajo del mapa** y **`Catapulta aleatoria`** opcional (apagada por defecto) |
+| **Iluminacion, Sombras y Clima** | Luz fija, sin clima | Hora dinamica (`00:00`–`24:00`), `Iluminacion natural`, `Luces de estadio`, `Faro delantero`, sombras en tiempo real (`2048`/`4096`/`8192`), suavizado de peraltes, AO, `Tierra rastrillada`, `Tierra realista`, `Lluvia` con charcos y laminas de agua, `Nieve` suavizada y `Otono` con arreglo en laderas |
+| **HUD, Radar y Repeticiones** | HUD basico | `Cronometro`, `Velocimetro`, `Tabla de posiciones`, `Radar`, **Indicador sentado/parado calibrado con esqueleto 3D** (sin inversion en 1ra/3ra persona ni menus), **`Numeros en minimapa` 2017**, `Nombres`, `Banderas`, **Contador de FPS** y **`Controles de repeticion` 2017** completos (activos aunque Record Demo este OFF, GoPro, bloqueo 3ra persona, desenfoque de paneo y ruedas) |
 | **Menu Bilingue y Presets** | Edicion manual de archivos | Menu completo en **ESPAÑOL / ENGLISH** (`OTROS > Idioma del menú`) con **`Ñ`/tildes reales y 100% de las explicaciones laterales traducidas**, **Presets rapidos de graficos** en 1 clic (`BAJO / MEDIO / ALTO / ULTRA`), 5 presets guardables, codigos compartibles y `Exportar Logs` |
 
 <a id="es-musica-fantasma"></a>
@@ -307,8 +307,8 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | Archivo | Arquitectura | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `24C2BDE7E987B4CBCDA2C2DEB37F8EA70AABD22E21C5EBAAAD56B506BF3F95C2` |
-| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `F56A384A094C65BB8FD8324917B991748AA7AB4D5D31BF96455FBCB5F413FDAB` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `7475C99D9E844D4202DD043A021A40B3C7EFCC6F40CB3C608D53EE5C476D7D16` |
+| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `049D5063FFED026D999A6FD6DA9D0E077D11AF41F4DCE3A8A024F7AFFEDAAA4F` |
 
 <a id="es-creditos"></a>
 ## Creditos y Licencia
@@ -317,5 +317,5 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 - **Portabilidad 32-bit, ingenieria de compatibilidad Snapshot 2017, reproductor de musica propia, fantasma de mejor vuelta, vistas previas animadas, menu bilingue, presets y empaquetado:** **[Rodri (RodriA45)](https://github.com/RodriA45)**.
 
 <div align="right">
-  <sub>MXS-Remastered-Rodri v2.7 Win32 &mdash; Adapted &amp; signed by <a href="https://github.com/RodriA45"><strong>RodriA45</strong></a></sub>
+  <sub>MXS-Remastered-Rodri v2.8 Win32 &mdash; Adapted &amp; signed by <a href="https://github.com/RodriA45"><strong>RodriA45</strong></a></sub>
 </div>

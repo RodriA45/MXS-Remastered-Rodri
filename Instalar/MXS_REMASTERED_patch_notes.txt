@@ -1,3 +1,19 @@
+# v2.8 Win32 (Voaks b095896 Full Port: Vulkan RTX, Official Hall of Meat, Brake Tap Roost, Water Spray + Whip Look, Pro Whip Leg Swag, 1st-Person Tricks & Ragdoll/Ghost/Dab Fixes) | 2026-12-29
+- **Full Port of Voaks `testing` (`b095896`) to Win32 / MX Simulator 2017:**
+  - **Real Hardware Ray Tracing (`GRAPHICS > RAY TRACING`, OFF by default):** full Vulkan `VK_KHR_ray_query` + `VK_KHR_acceleration_structure` ray-tracing engine with 2017 heightmap (`rt::WorldHeights`) & billboard integration, `LOW / MEDIUM / HIGH / ULTRA`, 6 camera looks (`NATURAL / CAMERA / FILM / PUNCHY / VIVID / SOFT`), `Bounced light`, `Reflections`, `Dirt relief`, `Light in the air`, `Cloud shade`, and `Ray tracing on / off` hotkey (never loads Vulkan unless turned ON; gracefully reports `NOT ON THIS PC` on non-RT GPUs)
+  - **Official Hall of Meat (`Broken bones counter` + `Bone crack sound`):** Voaks's 3D X-ray skeleton overlay (`xray.cpp` / `skeleton.cpp` / `bone_count.cpp`), real sampled bone crack audio (`bone_sound.h`), draggable/resizable card, hospital bill, crash verdict, and persistent records
+  - **Official `Brake tap roost` (`wheel_tap.h`) & Realistic Rain `Water spray` (`roost_water.h`):** GPU-instanced 360° circular dirt rings on brake-tap -> clutch-dump (now working on other riders and slow-motion replays too!) plus bursting rain/puddle water sheets & droplets
+  - **Recursive `.saf` & Folder Scanner (`game_packs.cpp`):** automatically discovers `.saf` packs and loose files inside nested subfolders for the 3D Garage, Track Browser, Lap Timer, Stadium Lights, and Tilled Dirt
+  - **Anatomical Neck Limit (`HoldNeck`) & Garage Auto Bike Leveling (`garage_bike.cpp`)**
+- **New Rodri Edition Features (`v2.8`):**
+  - **`Whip landing look` (`Mirar aterrizaje en whips`, optional under `Rider steeze`):** predicts the 3D ballistic landing ramp ahead during whips & scrubs, keeping the rider's helmet smoothly horizon-level and focused on the landing with `HoldNeck` anatomical limits
+  - **Upgraded `Leg Swag` (`PRO WHIP` + `Leg swag side`):** new **`PRO WHIP`** Roczen/Deegan style counter-balance mode (kicks out the whip-side leg on takeoff, then smoothly swaps to the opposite leg as you bring the whip back!) plus explicit **`AUTO / LEFT / RIGHT`** side lock for clips
+  - **Experimental `First-person tricks` (`Trucos en 1ra persona`, BETA — OFF by default):** perform air tricks (`Superman`, `Heel Clicker`, `Seat Grab`, `Taunt`, `Nac-Nac`, `Kiss of Death`) in 1st person with dynamic eye-space head-cam tracking
+- **Critical Stability & Gameplay Fixes (`v2.8`):**
+  - **Ghost Camera Shield:** ignores translucent Time Trial ghost draws (`g_blending`) in 3rd-person rider tracking so crashing ghosts can never hijack `CrashCamera`, trigger your ragdoll, or flicker animations
+  - **Ragdoll Anti-Void & Anti-Sky-Launch Fix:** disables the 1-in-20 62 m sky-catapult by default (now an optional `Random crash launch` toggle, OFF by default), clamps track-edge heightmap queries (`80 ft` border), adds a hard anti-tunnel safety floor in `Tumble()`, and auto-reloads 2017 heightmaps on track switches
+  - **Definitive Dab Indicator Fix:** calibrated live 3D hip-over-pegs threshold (`0.64 / 0.68 m`), ignores menu/pause presses, and resets sticky latch cleanly on track changes so 1st & 3rd person never invert
+
 # v2.7 Win32 (Stability, RTX Smooth Berms, 3D Ghost, Minimap Numbers, Replay & Physics Fixes) | 2026-12-29
 - **Stability & Visual Glitch Fixes:**
   - **Zero mid-race freezes:** moved 2017 `terrain.png` heightmap loading onto an asynchronous background thread so tracks never stall the main render thread
