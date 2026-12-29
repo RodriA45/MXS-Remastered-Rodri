@@ -1,3 +1,21 @@
+# v2.7 Win32 (Stability, RTX Smooth Berms, 3D Ghost, Minimap Numbers, Replay & Physics Fixes) | 2026-12-29
+- **Stability & Visual Glitch Fixes:**
+  - **Zero mid-race freezes:** moved 2017 `terrain.png` heightmap loading onto an asynchronous background thread so tracks never stall the main render thread
+  - **Fixed invisible bike & stray warped bike parts:** `DrawDone()` now always clears 2017 `u_mx_dmg` and `u_mx_fnd` uniforms after every draw so damage/visor cuts never leak across subsequent meshes
+  - **Fixed millisecond animation snaps/clicks:** added a 0.14 s grace hold on `g_trick.ready` so single-frame camera/bone blips never snap the rider back to stock pose
+- **RTX (Beta), Berm Shadows & Autumn Polish:**
+  - Fixed RTX heightmap handoff when toggling RTX ON mid-race (`g_hillField` already loaded), enabled `GL_LINEAR` filtering on `r.heights`, replaced coarse 2017 faceted triangle normals in `kRtGeo` & `kComposite` with smooth analytical heightmap / broad normals (**eliminating jagged sawtooth berm triangles**), toned down RTX milky haze, and refined Autumn leaf slope fade
+- **Best Lap Ghost Visual Upgrade (`GAMEPLAY > RACE`):**
+  - Replaced thin 1 px stick-figure lines with a **solid shaded 3D holographic motocross bike & rider mesh (`GL_TRIANGLES`)** plus a **wide luminous racing-line ribbon (`GL_TRIANGLE_STRIP`)**
+- **2017 Gameplay, Camera, Garage & Physics Fixes:**
+  - **Dab Indicator (`Indicador sentado/parado`):** now reads the rider's **true live 3D hip-to-peg skeleton height** in 3rd person (never out of sync with Sticky Sit/Dab, gate drops, or crashes), falling back smoothly to `dab_key` in 1st person
+  - **Track map numbers (`Números en minimapa`):** added 2017 fixed-function `GL_ALWAYS` minimap square & arrow capture so rider place numbers render natively on 2017
+  - **Replay Mode (`REPETICIÓN`):** enabled demo playback detection (`replayfeed::Started() == Doing::Replay`) even when `Record Demo` is OFF so Replay Controls, GoPro Cameras, and 3rd-Person Lock activate cleanly on 2017
+  - **Fender flex & slap (`Flexión de guardabarros`):** fixed missing `cfg.fenderFlex > 0.0` gate in `PaintBikeDirt` (now works even with `Bike damage` OFF!) and tuned realistic landing/whoop/whip oscillation
+  - **Pants wind flow (`Pantalón al viento`):** boosted ripple visibility and exempted pants from `FITTED` jersey damping
+  - **Kiss of Death trick:** `ALTERNATE` now opens with the dramatic vertical FMX handstand first and enhances the `STAND-UP` skyshot height
+  - **Garage Gear Thumbnails:** relaxed 2017 `DisplayList` / index threshold in `AllSeen()` so 2017 gear sets capture thumbnails cleanly
+
 # v2.6.3 Win32 (Air Tire Spin Circular Roost + Full Spanish ESPAÑOL) | 2026-12-27
 - **New Physics Effect — `Air tire spin roost` / `Roost circular en el aire` (`GRAPHICS > TIRE MARKS & ROOST`, toggleable ON/OFF):**
   - Tracks dirt loaded onto the rear knobby treads while riding and monitors live rear-wheel angular speed (`rad/s`) in mid-air
