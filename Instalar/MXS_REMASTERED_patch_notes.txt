@@ -1,3 +1,13 @@
+# v2.8.10 Win32 (Full 2017 Bike Damage Parity: Bent Forks, Rim Flat-Spots, Rear Fender/Shroud/Shock Spring Detach, Clean Helmet Visor & Anti-Under-Map Debris) | 2026-12-30
+- **FIXED — Full 2017 Bike Damage Parity with Voaks (`mx_apply_dmg2017`, `ScanPart`, `LookForSpring`):**
+  - Fixed `mx_apply_dmg2017()` treating bent forks (`da.w == 3.0`) as snapped-off/cut (`da.w > 1.5`) and missing the fork-tube `abs(dp.x)` match — bent forks now physically bend both fork tubes identically to Voaks
+  - Added Voaks's bent-wheel rim flat-spot dent (`pt.yz -= wf * vec2(wco, wsi)`) to `mx_apply_dmg2017()`
+  - Fixed `ScanPart()` and `LookForSpring()` rejecting every 2017 `DisplayList` (`draw.mode == 0`) — rear fenders, shrouds, and rear shock springs now scan full 3D triangle geometry (no more `0 points of it` fallback boxes), and urgent post-crash scans run immediately without waiting 64 frames
+- **FIXED — Helmet Visor Detach Clean on 2017 (`PaintVisor`):**
+  - Cleared leftover bike `u_mx_dmg` uniforms inside `PaintVisor()` before drawing the helmet so bike damage transforms never warp or clip the helmet/visor when the visor flies off
+- **FIXED — Detached Parts & Wheels Never Fall Under the Map (`debris.h` & `loose_wheel.h`):**
+  - Added anti-tunneling surface floor clamping to `debris::Step()` and `loosewheel::Step()` so detached fenders, plates, shrouds, shock springs, helmet visors, and rolling wheels stay cleanly on top of the track
+
 # v2.8.9 Win32 (Smooth & Reliable 3rd-Person Hill Tilt on 2017: No Stutter Snaps, Berm Jerks or Mismatched Heightmap Dropouts) | 2026-12-30
 - **FIXED — `Hill tilt` (`Inclinación en subidas`) Occasional Failures & Camera Snaps on 2017:**
   - `HillSlopeAhead()` now falls back cleanly to `OwnRiderVelocity` climb estimation whenever tires are rolling on a surface >2.5 m away from the heightmap (bridges, ramps, or mid-load tracks) instead of reporting fake airborne (`target = 0`)
