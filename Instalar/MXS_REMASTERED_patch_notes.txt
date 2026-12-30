@@ -1,3 +1,12 @@
+# v2.8.3 Win32 (Real 3D Skinned Best-Lap Ghost with Proximity Fade + 2017 Bike Damage & Replay Polish) | 2026-12-30
+- **NEW — Real 3D Skinned Best-Lap Ghost with Smooth Proximity Fade (`GAMEPLAY > RACE > Best lap ghost`):**
+  - Upgraded the automatic Best Lap Ghost from a cyan silhouette to your **real live 3D bike, spinning wheels, rider & helmet with your actual skins and graphics**, recording true 3D corner lean, jump pitch, wheelies & whips (`OwnBikeWorldPose`)
+  - Smoothly fades from `90%` opaque at distance (`>= 7.5 m`) down to **completely invisible (`0%`) when you get close (`<= 2.2 m`)** (just like MX Simulator's native Time Trial ghost so it never blocks your vision in corners or jumps!)
+  - Captures your rider & helmet in 3rd person and keeps them visible on your ghost even when you ride in 1st person, with graceful fallback to the cyan 3D silhouette before the first bike frame is captured
+- **FIXED — 2017 `LookForPieces` DisplayList Scanning & `Playback Race` Detection:**
+  - Allowed `DrawCall::DisplayList` (`mode == 0`) inside `LookForPieces` so custom 2017 front fenders and number plates are scanned accurately for `Bike Damage`
+  - Made `StartsFrom(Playback Race)` case-insensitive with a safe `Page::Playback` fallback for MX Simulator 2017 demos
+
 # v2.8.2 Win32 (Critical 2017 Fix: All 3rd-Person Animations, Tricks, Ragdoll, Hall of Meat, Bike Damage, Visor, Tear-Off & Autumn Trees Restored) | 2026-12-30
 - **CRITICAL FIX — Restored ALL 3rd-Person Animations, Tricks, Steeze, Ragdoll, Hall of Meat, Visor & Tear-Off on MX Simulator 2017:**
   - MX Simulator 2017 draws every solid rider & bike mesh with `GL_BLEND` enabled (`g_depthWrites=true`), so `v2.8`'s `g_blending` ghost-camera filter was rejecting 100% of your own 3rd-person rider draws
