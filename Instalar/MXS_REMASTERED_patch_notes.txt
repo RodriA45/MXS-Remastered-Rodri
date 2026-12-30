@@ -1,3 +1,9 @@
+# v2.8.9 Win32 (Smooth & Reliable 3rd-Person Hill Tilt on 2017: No Stutter Snaps, Berm Jerks or Mismatched Heightmap Dropouts) | 2026-12-30
+- **FIXED — `Hill tilt` (`Inclinación en subidas`) Occasional Failures & Camera Snaps on 2017:**
+  - `HillSlopeAhead()` now falls back cleanly to `OwnRiderVelocity` climb estimation whenever tires are rolling on a surface >2.5 m away from the heightmap (bridges, ramps, or mid-load tracks) instead of reporting fake airborne (`target = 0`)
+  - `HillTiltClear()` no longer kills `HillTilt` to `0°` when a heightmap mismatch reads underground at `0°`, and smoothly filters clearance changes (`12 rad/s`) so passing berms behind the chase camera never jerk the pitch
+  - Raised `StepHillTilt()` reset threshold from `0.25 s` to `1.0 s` (clamping `dt` to `0.05 s`) so brief frame stutters on climbs never snap the camera back to level
+
 # v2.8.8 Win32 (Fender Flex 2017 Overhaul: Visible Landing/Whoop/Whip Flex, 1st-Person Support & Gloss Sync) | 2026-12-30
 - **FIXED — `Fender flex` (`Flexión de guardabarros`) Clearly Visible on MX Simulator 2017 in Both 1st & 3rd Person:**
   - Removed the `k.ready` gate that froze `FenderOscillator` at `0.0` in 1st person, feeding live vertical impact & G-loads from both the rider skeleton (3rd person) and `bike::Current()` (1st person), plus dedicated air-to-ground touchdown slap detection (`airMinVy`)
