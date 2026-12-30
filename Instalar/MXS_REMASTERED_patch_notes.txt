@@ -1,3 +1,15 @@
+# v2.8.2 Win32 (Critical 2017 Fix: All 3rd-Person Animations, Tricks, Ragdoll, Hall of Meat, Bike Damage, Visor, Tear-Off & Autumn Trees Restored) | 2026-12-30
+- **CRITICAL FIX — Restored ALL 3rd-Person Animations, Tricks, Steeze, Ragdoll, Hall of Meat, Visor & Tear-Off on MX Simulator 2017:**
+  - MX Simulator 2017 draws every solid rider & bike mesh with `GL_BLEND` enabled (`g_depthWrites=true`), so `v2.8`'s `g_blending` ghost-camera filter was rejecting 100% of your own 3rd-person rider draws
+  - Replaced with `!g_depthWrites` (still blocks depthless translucent Time Trial ghosts while keeping 100% of 2017 solid riders tracked!) — immediately restores ALL tricks (`Superman`, `Nac-Nac`, `Heel Clicker`, `Seat Grab`, `Taunt`, `Kiss of Death`, `My Tricks`), `Rider Steeze`, `Pro Whip Leg Swag`, `Whip Landing Look`, `Ragdoll`, `Hall of Meat` (3D X-Ray + bone cracks), `Shift Foot`, `Levers`, `Stop Pose`, `Walk Back`, `Dab` 3D tracking, and `Tear-Off`
+- **CRITICAL FIX — Restored Bike Damage, Helmet Visor Detach, Fender Flex, Bent Forks & Detached Wheels on MX Simulator 2017:**
+  - Fixed `PaintBikeDirt` early-returning on 2017 `MudShader2017` programs (`u_mx_fnd` / `u_mx_dmg` without `u_mx_body`) and misclassifying them as gloss-only shaders; now runs full 2017 bike-part recognition, `FollowBikeHits`, `PaintBikeDamage`, `PaintVisor`, `FenderFlex`, and `BendWheel`
+  - Added 2017 fixed-function `DisplayList` matrix support (`OverrideFixedModelview`) to `MoveGear` & `DrawMovedTo` so detached wheels, bent lower forks, and broken swingarms physically move on 2017
+- **FIXED — Autumn Fallen Leaves Painting Vertical Trees Orange on 2017:**
+  - Captured `SnapshotSeeThrough()` inside `NoteDepthMask(false)` right before MX Simulator 2017 draws immediate-mode `glBegin(GL_QUADS)` billboard trees & dust, and disabled `u_ownDepthUsed` when fixed-function billboards cannot replay into `u_ownDepth` so vertical trees stay green instead of being treated as ground
+- **FIXED — Honest RTX `64-BIT ONLY` (`SOLO 64-BIT`) Badge & 100% Spanish Tooltip on RTX GPUs:**
+  - Verified on NVIDIA RTX 4050: NVIDIA's 32-bit Vulkan driver omits `VK_KHR_ray_query` / `VK_KHR_acceleration_structure` (exposing them only to 64-bit apps). Instead of misleadingly saying `"this graphics card can't trace rays"`, Win32 now accurately reports `SOLO 64-BIT` with a full Spanish explanation
+
 # v2.8.1 Win32 (100% Full Spanish Translation Across Entire Mod UI + UTF-8 Accents/Ñ) | 2026-12-29
 - **100% Full Spanish UI Translation (`OTHER > Menu language = ESPAÑOL`):**
   - **Modern Menu & Navigation:** translates top bar (`INICIO`, `CORRER`, `DEMOS`, `AJUSTES`, `GARAJE`), bottom bar (`GRÁFICOS / SONIDO`, `CONTROLES`, `CLAVE DE REGISTRO`, `SALIR`), Ride cards (`¿CÓMO QUERÉS CORRER?`), Dyno tabs (`MOTO`, `SUSPENSIÓN Y TRANSMISIÓN`, `ESTABILIDAD AVANZADA`), Music Bar (`MUDO`), controller hints, and native MX Simulator menu screens (`Nueva carrera`, `Ajustes de moto`, `Sí/No`, `Volver a...`)

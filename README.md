@@ -9,7 +9,7 @@
 ![Target](https://img.shields.io/badge/Target-MX%20Simulator%202017%20Snapshot-111827?style=for-the-badge&labelColor=1f2937)
 ![Pipeline](https://img.shields.io/badge/Pipeline-OpenGL%201.x%20%E2%86%92%20GLSL%20150-111827?style=for-the-badge&labelColor=1f2937)
 ![Base](https://img.shields.io/badge/Base-Voaks%2FMXS--Remastered%20testing%20(b095896)-111827?style=for-the-badge&labelColor=1f2937)
-![Release](https://img.shields.io/badge/Version-v2.8.1%20Win32-111827?style=for-the-badge&labelColor=e11d48)
+![Release](https://img.shields.io/badge/Version-v2.8.2%20Win32-111827?style=for-the-badge&labelColor=e11d48)
 ![License](https://img.shields.io/badge/Free%20Port-Credited%20%26%20Authorized-111827?style=for-the-badge&labelColor=1f2937)
 
 <br />
@@ -85,14 +85,14 @@
 <a id="en-overview"></a>
 ## Overview
 
-**MXS-Remastered-Rodri (v2.8.1 Win32)** is a **32-bit (`Win32`)** port of [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (`testing` branch `b095896`, ported with explicit permission from **Voaks**, keeping full credit and 100% free), engineered at the OpenGL call level to run natively on the classic **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)**, and enhanced with Rodri Edition extras.
+**MXS-Remastered-Rodri (v2.8.2 Win32)** is a **32-bit (`Win32`)** port of [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (`testing` branch `b095896`, ported with explicit permission from **Voaks**, keeping full credit and 100% free), engineered at the OpenGL call level to run natively on the classic **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)**, and enhanced with Rodri Edition extras.
 
 While the upstream project targets modern 64-bit MX Simulator builds using OpenGL 3.x+ shader pipelines, this edition bridges the 2017 fixed-function + `GL_ARB_shader_objects` + `Display List` engine directly into the full modern `GLSL 150` rendering, 3D Garage, Modern Menu, 3D Trick Editor, physics crash ragdoll, official Hall of Meat 3D X-Ray, weather, shadow-map, custom music player, Best Lap Ghost, and dynamic first-person camera pipeline — without modifying any stock game file or `.saf` archive.
 
 <a id="en-features"></a>
-## Key Features (v2.8.1 Win32)
+## Key Features (v2.8.2 Win32)
 
-| Module | Stock MX Simulator 2017 | MXS-Remastered-Rodri (v2.8.1 Win32) |
+| Module | Stock MX Simulator 2017 | MXS-Remastered-Rodri (v2.8.2 Win32) |
 | :--- | :--- | :--- |
 | **Vulkan Ray Tracing (RTX — Optional)** | Static flat lighting | **Voaks's Vulkan Hardware Ray Tracing (`GRAPHICS > RAY TRACING`, OFF by default)** with 2017 async heightmap (`rt::WorldHeights`) & billboard bridge, `LOW / MEDIUM / HIGH / ULTRA`, 6 camera looks (`NATURAL / CAMERA / FILM / PUNCHY / VIVID / SOFT`), `Bounced light`, `Reflections`, `Dirt relief`, `Light in the air`, `Cloud shade`, and `Ray tracing on / off` hotkey *(auto-disables safely as `NOT ON THIS PC` on drivers without 32-bit `VK_KHR_ray_query`)* |
 | **Official Hall of Meat X-Ray (NEW)** | No crash injury telemetry | **Voaks's Official 3D X-Ray Broken Bones Counter (`EXPERIMENTAL > Broken bones counter` + `Bone crack sound`)**: real 3D skeleton injury tracking, sampled bone crack audio, draggable/resizable HUD card, hospital bill, crash verdict, and persistent worst-crash records |
@@ -202,7 +202,7 @@ Delete `opengl32.dll` and any `MXS_REMASTERED*` files/folders from your MX Simul
 <a id="en-integrity"></a>
 ## Integrity & Verification
 
-Verify that `opengl32.dll` matches the official v2.8.1 Win32 release hash before running:
+Verify that `opengl32.dll` matches the official v2.8.2 Win32 release hash before running:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
@@ -210,8 +210,8 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | File | Architecture | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `E0B8E11541302B64756D4575D2F5CCC463EF89AFA641256EA25287F8AE12BA8D` |
-| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `462A080E9BCEAB3490978A41DF0D2C816BF1437DD0877DE518C2FA7FA38B196C` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `E6183C16651DA8070A2F95BA3682F546F92A95C5ADE571BEB81D7EBE7B922631` |
+| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `3B9D535291A0961267F37B47E0CC611A35AACCB549D7E2F6592239F853260B9C` |
 
 <a id="en-credits"></a>
 ## Credits & License
@@ -239,14 +239,14 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 <a id="es-resumen"></a>
 ## Resumen
 
-**MXS-Remastered-Rodri (v2.8.1 Win32)** es el port compilado en **32 bits (`Win32`)** de [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (rama `testing` `b095896`, porteado con permiso explicito de **Voaks**, manteniendo todos los creditos y 100% gratis), adaptado a nivel de llamadas OpenGL para correr de forma nativa en **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)** y ampliado con funciones exclusivas de la Rodri Edition.
+**MXS-Remastered-Rodri (v2.8.2 Win32)** es el port compilado en **32 bits (`Win32`)** de [Voaks/MXS-Remastered](https://github.com/Voaks/MXS-Remastered) (rama `testing` `b095896`, porteado con permiso explicito de **Voaks**, manteniendo todos los creditos y 100% gratis), adaptado a nivel de llamadas OpenGL para correr de forma nativa en **MX Simulator 2017 Snapshot (`mx-2017-01-08-1331.exe`)** y ampliado con funciones exclusivas de la Rodri Edition.
 
 Conecta el motor clasico de 2017 (`OpenGL 1.x` + `GL_ARB_shader_objects` + `Display Lists`) con todo el pipeline moderno `GLSL 150`: **Garaje 3D**, **Menu Moderno**, **DYNO**, **Editor de Trucos 3D**, **Hall of Meat oficial**, **Pantalla de Carga 3D**, **Reproductor de Musica Propia**, **Fantasma de Mejor Vuelta**, **Vistas Previas Animadas de Trucos**, **Fisica Experimental** y **Menu Bilingue (Espanol / Ingles)**, sin modificar ningun archivo original del juego.
 
 <a id="es-caracteristicas"></a>
-## Novedades y Caracteristicas (v2.8.1 Win32)
+## Novedades y Caracteristicas (v2.8.2 Win32)
 
-| Modulo | MX Simulator 2017 Original | MXS-Remastered-Rodri (v2.8.1 Win32) |
+| Modulo | MX Simulator 2017 Original | MXS-Remastered-Rodri (v2.8.2 Win32) |
 | :--- | :--- | :--- |
 | **Ray Tracing RTX Vulkan (Opcional)** | Iluminacion plana fija | **Motor Vulkan RTX oficial de Voaks (`GRAFICOS > RAY TRACING`, apagado por defecto)** con puente de heightmap 2017 (`rt::WorldHeights`), calidades `LOW / MEDIUM / HIGH / ULTRA`, 6 estilos (`NATURAL / CAMERA / FILM / PUNCHY / VIVID / SOFT`), luz de rebote, reflejos, relieve de tierra, luz en el aire y sombra de nubes *(se auto-desactiva limpio como `NOT ON THIS PC` en drivers sin `VK_KHR_ray_query` de 32 bits)* |
 | **Hall of Meat Oficial 3D (NUEVO)** | Sin indicador de impactos | **Contador oficial de huesos rotos de Voaks (`EXPERIMENTAL > Contador de huesos rotos` + `Sonido de fracturas`)**: esqueleto 3D de rayos X real, audio real sampleado de fracturas, tarjeta arrastrable/redimensionable, factura de hospital, veredicto y records guardados |
@@ -307,8 +307,8 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 
 | Archivo | Arquitectura | SHA-256 |
 | :--- | :--- | :--- |
-| `Instalar/opengl32.dll` | `Win32 (x86)` | `E0B8E11541302B64756D4575D2F5CCC463EF89AFA641256EA25287F8AE12BA8D` |
-| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `462A080E9BCEAB3490978A41DF0D2C816BF1437DD0877DE518C2FA7FA38B196C` |
+| `Instalar/opengl32.dll` | `Win32 (x86)` | `E6183C16651DA8070A2F95BA3682F546F92A95C5ADE571BEB81D7EBE7B922631` |
+| `MXS-Remastered-Rodri-Win32.zip` | `Win32 (x86)` | `3B9D535291A0961267F37B47E0CC611A35AACCB549D7E2F6592239F853260B9C` |
 
 <a id="es-creditos"></a>
 ## Creditos y Licencia
@@ -317,5 +317,5 @@ Get-FileHash -Algorithm SHA256 .\Instalar\opengl32.dll
 - **Portabilidad 32-bit, ingenieria de compatibilidad Snapshot 2017, reproductor de musica propia, fantasma de mejor vuelta, vistas previas animadas, menu bilingue, presets y empaquetado:** **[Rodri (RodriA45)](https://github.com/RodriA45)**.
 
 <div align="right">
-  <sub>MXS-Remastered-Rodri v2.8.1 Win32 &mdash; Adapted &amp; signed by <a href="https://github.com/RodriA45"><strong>RodriA45</strong></a></sub>
+  <sub>MXS-Remastered-Rodri v2.8.2 Win32 &mdash; Adapted &amp; signed by <a href="https://github.com/RodriA45"><strong>RodriA45</strong></a></sub>
 </div>
