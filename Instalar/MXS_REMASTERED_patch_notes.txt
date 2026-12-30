@@ -1,3 +1,9 @@
+# v2.8.7 Win32 (Bulletproof Ragdoll Anti-Catapult Velocity Caps & Anti-Under-Map Bike Floor Fallback) | 2026-12-30
+- **FIXED — Eliminated Random Ragdoll Catapults on Normal Crashes (`LetGo` & `Substep`):**
+  - Capped initial torso crash velocity in `LetGo()` (`horiz <= 32 m/s`, `up <= 10.5 m/s`) and per-substep piece velocity in `Substep()` (`maxSpeed = 36 m/s`, `up <= 11.5 m/s`) whenever `RagdollLaunch` is OFF, stopping single-frame MX Simulator 2017 collision spikes or steep berm/joint solver impulses from catapulting the rider into the sky
+- **HARDENED — Double-Layer Anti-Under-Map Floor in `Tumble()`:**
+  - In addition to `v2.8.4`'s track-switch heightmap reload fix, `Tumble()` now cross-checks the heightmap against the game bike's own real elevation (`soles.y`) when crashing near the bike — preventing the ragdoll from ever sinking under ramps, bridges, custom stadium meshes, or missing heightmaps
+
 # v2.8.6 Win32 (Fixed Starting-Gate / Stopped Leg Shooting Vertically Above Head) | 2026-12-30
 - **FIXED — Rider Left Leg Shooting Straight Up Above Head When Stopped / At Starting Gate (`Stopped` & `Walk`):**
   - Previously, when `HillGroundAt()` disagreed with the bike's real standing height by more than `25 cm` (e.g. starting grate mesh, ramp/bridge, or heightmap still transitioning right after spawning on a new track), `Stopped()` and `Walk()` clamped `w.over` to `±0.25 m` while still feeding raw `y + w.over` directly into leg IK — causing the foot target to sit meters above the rider's head and shooting the left leg straight up behind the helmet
