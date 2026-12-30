@@ -1,3 +1,14 @@
+# v2.8.4 Win32 (Track-Switch Anti-Under-Map Heightmap Fix, Zero First-Lap Micro-Stutter & Redesigned Kiss of Death / Vertical Stand-Up) | 2026-12-30
+- **CRITICAL FIX — Eliminated Ragdoll Falling Under Map After Track Switches:**
+  - Fixed `TestHillField()` skipping `TryLoad2017Heightmap()` whenever a previous track's heightmap was already loaded (`g_hillField.w > 0`), which left the old track's heightmap active on the new track (e.g. `MDSX` heights on `StrivMX-SlideWhipMX`) and let ragdolls drop under hills
+  - Now detects track changes immediately (`laptimer::CurrentTrackName() != loadedTrack`) and waits briefly after a reset so it never loads the stale track from `config`
+- **FIXED — Eliminated First-Lap / First-Jump Micro-Stutter:**
+  - Pre-warms optional GLSL 150 shaders (`roost`, `goggle dirt`, `ghost`, `autumn leaf fall`, `tire marks`) once at initial track spawn instead of lazily compiling mid-jump or mid-corner on Lap 1
+  - Amortizes 2017 `ScanPart` / `LookForPieces` mesh scanning (6-frame spacing, never mid-air, skips oversized 37k+ frames in `LookForPieces`) so Lap 1 corners, whips, and animations stay locked at full FPS
+- **REDESIGNED — `Kiss of Death` & `Stand-Up` Trick Poses:**
+  - Rebuilt `STAND-UP` to match the real vertical motocross skyshot stance: boots planted on pegs, straight tall legs, hips lifted high & forward over the tank, proud upright chest behind the front fender, arms straight down on the grips
+  - Rebuilt `KISS OF DEATH` into an authentic sleek FMX Kiss of Death: hands locked onto grips, helmet kissing the front fender, torso cleanly inverted (`124°`), and both legs pressed **tight together** in a sleek vertical arch (eliminating the awkward wide-legged V-split)
+
 # v2.8.3 Win32 (Real 3D Skinned Best-Lap Ghost with Proximity Fade + 2017 Bike Damage & Replay Polish) | 2026-12-30
 - **NEW — Real 3D Skinned Best-Lap Ghost with Smooth Proximity Fade (`GAMEPLAY > RACE > Best lap ghost`):**
   - Upgraded the automatic Best Lap Ghost from a cyan silhouette to your **real live 3D bike, spinning wheels, rider & helmet with your actual skins and graphics**, recording true 3D corner lean, jump pitch, wheelies & whips (`OwnBikeWorldPose`)
