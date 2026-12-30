@@ -1,3 +1,8 @@
+# v2.8.12 Win32 (Fixed Rider Head / Helmet Disappearing During Tricks on 2017) | 2026-12-30
+- **FIXED — Rider Head / Helmet Disappearing During Tricks (`Kiss of Death`, `Superman`, `Seat Grab`, `Nac-Nac`, `Taunt`):**
+  - On MX Simulator 2017 (`p.rigid2017` where `riderDirtOn == false`), `PaintBikeDirt()` skipped the helmet guard and fell through into `OwnBikePart()` — so whenever a trick brought the helmet into the bike's bounding box (e.g. over the tank/front fender in `Kiss of Death`), `PaintBikeDamage()` could mistake the helmet for a broken fender/number plate and cut out the entire head (`mx_dcut = 1.0`) or warp it with `FenderFlex`
+  - `TrickHelmet()` now always tags `g_helmetDraw.isHelmet = g_drawSerial` and validates finite `k.head` transforms, and `PaintBikeDirt()` unconditionally blocks helmet draws from entering `OwnBikePart()` / `PaintBikeDamage()` so your head can never disappear during any trick
+
 # v2.8.11 Win32 (Fixed Rider Head Spinning Weirdly on Jumps & Whips — Smooth Anatomically Clamped Whip Landing Look) | 2026-12-30
 - **FIXED — Rider Head Spinning / Twisting Weirdly on Jumps & Whips (`Whip landing look` / `Mirar aterrizaje en whips`):**
   - Replaced the unconstrained raw-peg-velocity `gazeWorld * Transpose(baseHead)` override in `Steeze()` (which reacted to noisy single-frame peg velocity spikes and could twist the helmet >90° or pitch `-33°` into the rider's chest)
