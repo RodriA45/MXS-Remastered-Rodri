@@ -1,3 +1,8 @@
+# v2.8.6 Win32 (Fixed Starting-Gate / Stopped Leg Shooting Vertically Above Head) | 2026-12-30
+- **FIXED — Rider Left Leg Shooting Straight Up Above Head When Stopped / At Starting Gate (`Stopped` & `Walk`):**
+  - Previously, when `HillGroundAt()` disagreed with the bike's real standing height by more than `25 cm` (e.g. starting grate mesh, ramp/bridge, or heightmap still transitioning right after spawning on a new track), `Stopped()` and `Walk()` clamped `w.over` to `±0.25 m` while still feeding raw `y + w.over` directly into leg IK — causing the foot target to sit meters above the rider's head and shooting the left leg straight up behind the helmet
+  - Both `Stopped()` and `Walk()` now validate `|below.y - height| < 0.45 m` before trusting the heightmap (falling back cleanly to the bike's local ground plane whenever a mismatch exists) and clamp every ground-foot target to `±0.55 m` around the bike's standing plane so a leg can NEVER shoot up into the air
+
 # v2.8.5 Win32 (First-Person Tricks & Whip Lock 2017 Overhaul: Velocity/Airtime, Arm Reveal, Skybox Sync & Anti-Fight KeepFrontInView) | 2026-12-30
 - **FIXED — `First-person tricks [BETA]` (`Trucos en 1ra persona [BETA]`) Actually Working in 1st Person on 2017:**
   - Fixed `TrickVelocity()` / `TrickMotion()` always returning `false` in 1st person because `postfx::OwnRiderVelocity()` gated on `g_thirdPerson` — now reads velocity from `bike::Current()` and falls back to `TrickSpeed()` (peg history) + `TrickRolling()` parabola so tricks trigger reliably in 1st person on every jump
