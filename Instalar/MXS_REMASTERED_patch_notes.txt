@@ -1,3 +1,9 @@
+# v2.8.8 Win32 (Fender Flex 2017 Overhaul: Visible Landing/Whoop/Whip Flex, 1st-Person Support & Gloss Sync) | 2026-12-30
+- **FIXED — `Fender flex` (`Flexión de guardabarros`) Clearly Visible on MX Simulator 2017 in Both 1st & 3rd Person:**
+  - Removed the `k.ready` gate that froze `FenderOscillator` at `0.0` in 1st person, feeding live vertical impact & G-loads from both the rider skeleton (3rd person) and `bike::Current()` (1st person), plus dedicated air-to-ground touchdown slap detection (`airMinVy`)
+  - Retuned plastic spring frequency (`24 / 21.5 rad/s`, low damping `0.10–0.11`) and impulse/bump amplitude (`up to 15–17 cm` at 100% on hard landings, alive dirt/whoop vibration & lateral whip flex) instead of the previous 2 mm invisible micro-jiggle
+  - Added bike-space fallback model classification (`kModelForksUpper` / `kModelFrame`) when `g_bodyAnchor` isn't settled on frame yet (such as 1st person) and synced `KeepOwnModel()` so the bike's gloss pass flexes in 100% lockstep with the fenders
+
 # v2.8.7 Win32 (Bulletproof Ragdoll Anti-Catapult Velocity Caps & Anti-Under-Map Bike Floor Fallback) | 2026-12-30
 - **FIXED — Eliminated Random Ragdoll Catapults on Normal Crashes (`LetGo` & `Substep`):**
   - Capped initial torso crash velocity in `LetGo()` (`horiz <= 32 m/s`, `up <= 10.5 m/s`) and per-substep piece velocity in `Substep()` (`maxSpeed = 36 m/s`, `up <= 11.5 m/s`) whenever `RagdollLaunch` is OFF, stopping single-frame MX Simulator 2017 collision spikes or steep berm/joint solver impulses from catapulting the rider into the sky
