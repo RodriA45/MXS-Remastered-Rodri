@@ -1,3 +1,8 @@
+# v2.8.11 Win32 (Fixed Rider Head Spinning Weirdly on Jumps & Whips — Smooth Anatomically Clamped Whip Landing Look) | 2026-12-30
+- **FIXED — Rider Head Spinning / Twisting Weirdly on Jumps & Whips (`Whip landing look` / `Mirar aterrizaje en whips`):**
+  - Replaced the unconstrained raw-peg-velocity `gazeWorld * Transpose(baseHead)` override in `Steeze()` (which reacted to noisy single-frame peg velocity spikes and could twist the helmet >90° or pitch `-33°` into the rider's chest)
+  - Now builds cleanly on Voaks's 4 Hz smoothed flight yaw (`z[12]`, capped at `±52°`), smooth horizon leveling (`<= ±32°`), and a gentle downward landing-ramp glance (`<= 10°` only when descending) — completely eliminating weird head spins on jumps and whips
+
 # v2.8.10 Win32 (Full 2017 Bike Damage Parity: Bent Forks, Rim Flat-Spots, Rear Fender/Shroud/Shock Spring Detach, Clean Helmet Visor & Anti-Under-Map Debris) | 2026-12-30
 - **FIXED — Full 2017 Bike Damage Parity with Voaks (`mx_apply_dmg2017`, `ScanPart`, `LookForSpring`):**
   - Fixed `mx_apply_dmg2017()` treating bent forks (`da.w == 3.0`) as snapped-off/cut (`da.w > 1.5`) and missing the fork-tube `abs(dp.x)` match — bent forks now physically bend both fork tubes identically to Voaks
