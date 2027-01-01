@@ -1,3 +1,60 @@
+# v2.9.16 Win32 — Rodri Edition | 2027-01-01
+- **EXACT 3-MESH `fork_upper` ISLAND SPLIT ON 2017 (ZERO 1ST-PERSON PLASTIC SHARDS!):**
+  - `LookForPieces()` + `BuildSplitDisplayList()` now split 2017 `fork_upper` DisplayLists into exact clean islands (`baseList` clamps/cables/bars, `plateList` number plate, `fenderList` front fender) — completely eliminating jagged polygon shards behind the 1st-person handlebars when the number plate or front fender bends/breaks!
+- **REPLAY BAR PAUSE KEY & LAYOUT FIXED:**
+  - Supplied AT scancode `0x45` for `VK_PAUSE` in `ReadGameKey()` (`MapVirtualKeyW(VK_PAUSE)` returns `0` on Windows, which caused MXS 2017 SDL 1.2 to ignore Play/Pause taps) and widened the Replay Bar (`1280 px`) so `FOV` never overlaps `PANTALLA VERDE` / `SALIR`.
+
+# v2.9.15 Win32 — Rodri Edition | 2026-12-31
+- **REPLAY CONTROLS FIXED ON 2017 & SPANISH KEYBOARDS + NEW `EXIT` / `SALIR` BUTTON:**
+  - Fixed `ReadGameKey()` failing on MXS 2017 lowercase SDL 1.2 key names (`pause_key=(k)pause`) and regional keyboard layouts (Spanish/LATAM `VkKeyScanA('/')`, `\`, `[`, `]`) — Play/Pause, Rewind, Fast-Forward, Speed, Seek, Rider Switch, and Keyframes now all work cleanly!
+  - Added an **EXIT** (`SALIR`) button right on the replay control bar to jump straight back to the menu without restarting the track.
+- **ZERO GLOSS STRETCHED STREAKS (`prog=12`) & EXACT 2-MESH HELMET VISOR SPLIT:**
+  - Fixed `cutOnlyFrag` failing to match 2017's `envmat` gloss fragment shader (`prog=12`, `varying vec3 normal, tangent, viewer;`), completely eliminating the translucent white/grey stretched streak from broken plastics!
+  - 2017 helmet visor detach now splits the helmet into two exact DisplayLists (`shellList` + `visorList`) from `visor::Look`'s per-vertex island mask — leaving the helmet 100% solid with zero crown hole and zero leftover visor stub, while the entire visor flies off cleanly!
+
+# v2.9.14 Win32 — Rodri Edition | 2026-12-31
+- **NEW — INSTANT REPAIR BIKE BUTTON & KEY (`EXPERIMENTAL > CRASHES` / `CAÍDAS`):**
+  - Added **Repair bike button** (`Botón reparar moto`, controller) and **Repair bike key** (`Tecla reparar moto`, keyboard) right under **Bike damage** (`Daños y visera rompible`). Pressing your assigned button/key anytime while riding instantly repairs all broken plastics, handlebars, wheels, suspension, and helmet visor!
+
+# v2.9.13 Win32 — Rodri Edition | 2026-12-31
+- **ZERO STRETCHED TRIANGLES ON BROKEN PLASTICS & FLYING DEBRIS (2017 FRAGMENT `mx_dcut`):**
+  - Replaced vertex-shader clip-plane teleport (`gl_Position = vec4(0,0,2,1)`) with clean fragment-shader discard (`varying vec2 mx_dcut` + `100×` piece-ID `fwidth` torn-bridge detection) across all 2017 diffuse & `envmat` gloss shaders (`prog=15`, `prog=12`, `prog=3`) — completely eliminating giant stretched beams/spikes between broken plates, fenders, shrouds, visors, and the bike!
+- **HELMET VISOR DETACH WITHOUT HOLE IN HELMET CROWN (`u_mx_vshell`):**
+  - `LookForVisor()` now computes a protective dome sphere (`u_mx_vshell`) around every non-visor helmet-shell vertex inside the visor bounds, so detaching/flying the helmet visor leaves the helmet shell 100% solid with zero empty hole on the rider's head!
+- **REALISTIC MOTOCROSS FENDER FLEX (TUNED SPRING & REAR FENDER ARC):**
+  - Tuned `FenderOscillator` down from exaggerated debug travel (`22 cm`) to crisp, realistic motocross plastic flex (`6.5 cm` front / `7.5 cm` rear max on big landings, tight `0.16` damping, subtle dirt chatter) and widened the intact rear fender flex arc (exhaust still tightly locked).
+
+# v2.9.12 Win32 — Rodri Edition | 2026-12-31
+- **WATER PONDS ZERO-FLICKER (`ftransform()` DEPTH INVARIANCE):**
+  - Fixed the real root cause of water pond flickering & horizontal striping on 2017 tracks (`waterplane.jm`): Pass 1 (`prog=3`, diffuse water) ran `gl_ModelViewProjectionMatrix * mx_rv` while Pass 2 (`prog=6`, sky `envmap`) ran invariant `ftransform()`, differing by 1 ULP in clip-space Z across 800-foot flat quads. `kRigidFlexVisor2017` now executes bit-identical `gl_Position = ftransform();` whenever no bike damage/flex/visor transform is active.
+- **BIKE PLASTICS BREAKING, FLYING DEBRIS & FENDER FLEX FIXED ON 2017:**
+  - Fixed `LearnBodyAnchor()` locking permanently onto `FORKS_LOWER` (`7116` indices, `y=0.41 m`) at the starting gate before wheels rolled (`!axlesLearnt`), which misclassified all 14 real Frame lists (`55875` indices) and 10 Fork Upper lists as `kModelOther` (causing 0 plastic damage points and rigid fenders). `FrameModel()` now verifies height (`y ∈ 0.02..0.34 m`), waits for `axlesLearnt`, and self-heals if a >2x larger frame mesh appears.
+  - Enabled 3D flying plastic debris (`u_mx_dmgp[0..3]`) in `mx_apply_dmg2017()` so snapped number plates, front/rear fenders, and shrouds physically fly off and land on the track, and guarded `plateFrame`/`fenderFrame` on 2017 (`p.table < 0`) so box-based plate breaking is never skipped.
+- **HELMET VISOR DETACH & FLYING VISOR FIXED ON 2017:**
+  - Fixed `u_mx_vloose` being optimized out by the GLSL linker (which caused `rp.vloose == -1` and silently disabled `PaintVisor()` on 2017!). Detached helmet visors now visibly break off and tumble onto the track.
+- **TRICK NECK BEND PORTED TO 2017 (`u_mx_nck`):**
+  - Ported Voaks's `kNeckVertexApply` (`u_mx_nck[6]`) to 2017 GLSL 1.10 `bone_transform()` and updated `SetNeckOf()`/`NeckDone()` to use ARB-safe uniform helpers — eliminating neck detachment during `Seat Grab`, `Taunt`, and `Look Back`.
+
+# v2.9.11 Win32 — Rodri Edition | 2026-12-31
+- **WATER PONDS ZERO-FLICKER (SHADOW-MAP ACNE FIX):**
+  - `TooBigToCast()` now excludes flat horizontal water/puddle sheets (`< 35 cm` tall, `> 4.5 m` wide) from casting self-shadows into `u_shadowMap` (completely eliminating the horizontal acne bands and solid-dark water flickers while keeping real tree/rider shadows on the water!).
+- **BIKE PLASTICS, FENDER FLEX & TRICK NECK PIVOT:**
+  - Side shrouds (`i == 3`) now bend cleanly outward on 2017 instead of cutting out half the bike's side panels, and rear fender snap cuts tightly to the tail tip (`|x| < 0.11 m, y > 0.58 m`) so side number plates never vanish.
+  - Boosted `FenderFlex` spring response + `d^1.5` smooth flex arc so both front and rear fenders visibly slap on landings, whoops, and dirt chatter (exhaust remains locked).
+  - `HoldNeck()` now preserves each trick's exact neck pivot when `move.from` is non-zero, eliminating helmet/neck offset during `Taunt`, `Seat Grab`, and `Look Back`.
+- **LIVE TRANSPARENT IN-RACE GRAPHICS/SOUND MENU & 2017 1ST-PERSON FOV:**
+  - Opening `Graphics/Sound Setup` (`Gráficos y Sonido`) while on track shows the live 3D track & bike through translucent glass cards, `Hook_glFrustum` feeds true 2017 FOV + `KeepFrontInView` adaptive zoom, and Dab 3D posture works in both 1st & 3rd person with corner-dab immunity.
+
+# v2.9.9 Win32 — Rodri Edition | 2026-12-31
+- **1ST-PERSON CAMERA (2017 `glFrustum` FOV & Adaptive Zoom):**
+  - `Hook_glFrustum` now reports the game's true `fov` (`cotY`, `cotX`) to `postfx::NoteGameFieldOfView()` (fixing a 59% FOV mismatch on 2017 where `KeepFrontInView` fell back to a dummy 90° vertical FOV) and applies smooth `camera::ViewZoom()` widening to the 3D scene while cleanly restoring the unwidened frustum before the 2D HUD!
+- **DAB INDICATOR (1ST & 3RD PERSON + CORNER-DAB IMMUNITY):**
+  - Live 3D skeleton posture (`UpdateLiveDabPosture`) now runs in 1st person even when `FirstPersonTricks=0` (default) and uses the higher planted boot on the peg so sticking a leg out in a corner never falsely flips sitting to standing.
+- **BIKE DAMAGE, VISOR, WATER & GLOSS POLISH:**
+  - Switching `Bike damage` from `ALWAYS BROKEN (3)` to `OFF (0)` now immediately mends `g_damage` and helmet visor; `PaintGloss` now preserves `FenderFlex` when `BikeDamage=0`; water pond protection (`strongSeeThrough`) is narrowed to blue/sky-reflected water so white track decals keep full shadows and RTX lighting.
+- **LIVE TRANSPARENT IN-RACE GRAPHICS/SOUND MENU & SPANISH POLISH:**
+  - Opening `Graphics/Sound Setup` (`Gráficos y Sonido`) while on track now renders the live 3D track & bike crystal clear behind semi-transparent glass cards (fading even lighter while dragging `FOV`, `1st/3rd Person Height/Angle/Distance` sliders!), plus full Spanish translations for all remaining `New Race` & `Graphics/Sound Setup` labels.
+
 # v2.8.12 Win32 (Fixed Rider Head / Helmet Disappearing During Tricks on 2017) | 2026-12-30
 - **FIXED — Rider Head / Helmet Disappearing During Tricks (`Kiss of Death`, `Superman`, `Seat Grab`, `Nac-Nac`, `Taunt`):**
   - On MX Simulator 2017 (`p.rigid2017` where `riderDirtOn == false`), `PaintBikeDirt()` skipped the helmet guard and fell through into `OwnBikePart()` — so whenever a trick brought the helmet into the bike's bounding box (e.g. over the tank/front fender in `Kiss of Death`), `PaintBikeDamage()` could mistake the helmet for a broken fender/number plate and cut out the entire head (`mx_dcut = 1.0`) or warp it with `FenderFlex`
