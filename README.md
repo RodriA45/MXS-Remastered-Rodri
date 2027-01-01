@@ -31,31 +31,31 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="./.github/garage_home.jpg" alt="3D Garage & Modern Menu running live on MX Simulator 2017 Snapshot" width="100%" /><br />
+      <img src="./.github/v29_garage_home.jpg" alt="3D Garage & Modern Menu running live on MX Simulator 2017 Snapshot" width="100%" /><br />
       <sub><strong>3D Garage &amp; Modern Menu</strong> running live on <code>mx-2017-01-08-1331</code></sub>
     </td>
     <td align="center" width="50%">
-      <img src="./.github/garage_wardrobe.jpg" alt="3D Wardrobe & Gear Selector in Garage" width="100%" /><br />
-      <sub><strong>3D Wardrobe</strong> — bikes, graphics, wheels, gear &amp; helmets</sub>
+      <img src="./.github/v29_garage_wardrobe.jpg" alt="3D Wardrobe & Gear Selector in Garage" width="100%" /><br />
+      <sub><strong>3D Wardrobe</strong> — bikes, graphics, wheels, gear, boots &amp; helmets</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="./.github/trick_preview.jpg" alt="Live Animated Kiss of Death Trick Preview in Experimental Tab" width="100%" /><br />
+      <img src="./.github/v29_trick_preview.jpg" alt="Live Animated Kiss of Death Trick Preview in Experimental Tab" width="100%" /><br />
       <sub><strong>Live Animated Trick Previews</strong> on hover (<code>Kiss of Death</code>, bilingual EN / ES)</sub>
     </td>
     <td align="center" width="50%">
-      <img src="./.github/menu_spanish_presets.jpg" alt="100% Spanish Menu with real accents, Quick Graphics Presets and OpenGL RT" width="100%" /><br />
+      <img src="./.github/v29_menu_spanish_presets.jpg" alt="100% Spanish Menu with real accents, Quick Graphics Presets and OpenGL RT" width="100%" /><br />
       <sub><strong>100% Bilingual Menu (EN / ES)</strong>, <strong>Quick Graphics Presets</strong> &amp; <strong>OpenGL RT</strong></sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="./.github/track_browser.jpg" alt="Server-Browser-style Single-Player Track Browser in Spanish with top-down track photo" width="100%" /><br />
+      <img src="./.github/v29_track_browser.jpg" alt="Server-Browser-style Single-Player Track Browser in Spanish with top-down track photo" width="100%" /><br />
       <sub><strong>Single-Player Track Browser</strong> — search, favorites, PB ghosts &amp; live track photos</sub>
     </td>
     <td align="center" width="50%">
-      <img src="./.github/rtx_xray_bones.jpg" alt="Official 3D Hall of Meat X-Ray Broken Bones HUD and v2.9.16 Win32 Rodri Edition" width="100%" /><br />
+      <img src="./.github/v29_rtx_xray_bones.jpg" alt="Official 3D Hall of Meat X-Ray Broken Bones HUD and v2.9.16 Win32 Rodri Edition" width="100%" /><br />
       <sub><strong>Official 3D Hall of Meat X-Ray HUD</strong> &amp; <strong>v2.9.16 Win32</strong> Natural Lighting</sub>
     </td>
   </tr>
